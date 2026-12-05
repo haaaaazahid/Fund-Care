@@ -10,7 +10,7 @@ export default function Footer() {
             <div className="mb-3 text-[10px] font-semibold uppercase tracking-[.24em] text-[#d9bb78]">Your next chapter</div>
             <h2 className="max-w-[580px] font-serif text-3xl leading-tight md:text-4xl">Make room for a more considered financial future.</h2>
           </div>
-          <Link href="/book-appointment" className="btn-gold shrink-0">Arrange a consultation ↗</Link>
+          <Link href="/book-appointment" className="btn-gold shrink-0">Request a conversation ↗</Link>
         </div>
       </div>
       <footer className="mt-20 border-t border-[var(--line)] bg-[#07182c] pt-16 text-white/65">
