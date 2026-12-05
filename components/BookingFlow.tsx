@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { services } from '@/lib/services';
-import { submitAppointment } from '@/lib/api';
+import { getWhatsAppUrl } from '@/lib/contact';
 
 const SLOTS = ['10:00 AM', '11:00 AM', '12:00 PM', '2:00 PM', '3:00 PM', '4:30 PM'];
 
@@ -17,7 +17,7 @@ export default function BookingFlow() {
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [notes, setNotes] = useState('');
-  const [summary, setSummary] = useState('');
+  const [whatsappUrl, setWhatsappUrl] = useState('');
 
   function confirm() {
     if (!name.trim() || !phone.trim() || !email.trim()) {
@@ -25,12 +25,25 @@ export default function BookingFlow() {
       return;
     }
     if (!service || !date || !slot) return;
-    submitAppointment({ service, date, time: slot, name: name.trim(), phone: phone.trim(), email: email.trim(), notes })
-      .then(() => {
-        setSummary(`${service} on ${date} at ${slot}, for ${name}. Your appointment request has been received.`);
-        setStep(5);
-      })
-      .catch((error) => alert(error instanceof Error ? error.message : 'Could not submit booking. Please try again.'));
+
+    const message = [
+      'Hello Fund Care, I would like to request an appointment.',
+      '',
+      `Service: ${service}`,
+      `Preferred date: ${date}`,
+      `Preferred time: ${slot}`,
+      `Name: ${name.trim()}`,
+      `Phone: ${phone.trim()}`,
+      `Email: ${email.trim()}`,
+      notes.trim() ? `Notes: ${notes.trim()}` : '',
+    ].filter(Boolean).join('\n');
+
+    const url = getWhatsAppUrl(message);
+    setWhatsappUrl(url);
+    setStep(5);
+
+    // Open synchronously from the user's click so browsers are less likely to block it.
+    window.open(url, '_blank', 'noopener,noreferrer');
   }
 
   return (
@@ -67,8 +80,8 @@ export default function BookingFlow() {
         {step === 2 && (
           <motion.div key="s2" {...fade}>
             <h3 className="mb-1.5 text-navy dark:text-ink text-[19px] font-serif">2. Choose a date</h3>
-            <p className="text-muted text-[13.5px] mb-5">Pick any upcoming weekday.</p>
-            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="w-full p-3 border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]" />
+            <p className="text-muted text-[13.5px] mb-5">Pick your preferred appointment date.</p>
+            <input type="date" min={new Date().toISOString().split('T')[0]} value={date} onChange={(e) => setDate(e.target.value)} className="w-full p-3 border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]" />
             <div className="flex justify-between mt-7">
               <button className="btn-outline" onClick={() => setStep(1)}>Back</button>
               <button className="btn-gold" onClick={() => (date ? setStep(3) : alert('Please choose a date to continue.'))}>Continue</button>
@@ -100,16 +113,16 @@ export default function BookingFlow() {
             <div className="grid sm:grid-cols-2 gap-4.5 mb-4.5">
               <div>
                 <label className="block text-[13.5px] text-muted mb-2">Full name</label>
-                <input value={name} onChange={(e) => setName(e.target.value)} className="w-full p-3 border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]" />
+                <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className="w-full p-3 border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]" />
               </div>
               <div>
                 <label className="block text-[13.5px] text-muted mb-2">Phone</label>
-                <input value={phone} onChange={(e) => setPhone(e.target.value)} className="w-full p-3 border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]" />
+                <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" className="w-full p-3 border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]" />
               </div>
             </div>
             <div className="mb-4.5">
               <label className="block text-[13.5px] text-muted mb-2">Email</label>
-              <input value={email} onChange={(e) => setEmail(e.target.value)} className="w-full p-3 border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]" />
+              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" className="w-full p-3 border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]" />
             </div>
             <div className="mb-4.5">
               <label className="block text-[13.5px] text-muted mb-2">Anything specific you'd like to discuss? (optional)</label>
@@ -117,18 +130,19 @@ export default function BookingFlow() {
             </div>
             <div className="flex justify-between mt-7">
               <button className="btn-outline" onClick={() => setStep(3)}>Back</button>
-              <button className="btn-gold" onClick={confirm}>Confirm booking</button>
+              <button className="btn-gold" onClick={confirm}>Continue to WhatsApp</button>
             </div>
           </motion.div>
         )}
 
         {step === 5 && (
           <motion.div key="s5" {...fade} className="text-center py-10 px-4">
-            <div className="w-14 h-14 rounded-full bg-gold-pale text-gold-dark flex items-center justify-center mx-auto mb-5 text-2xl">✓</div>
-            <h3 className="text-navy dark:text-ink text-[22px] mb-2.5 font-serif">Appointment requested</h3>
-            <p className="text-muted mb-6">{summary}</p>
-            <p className="text-xs text-muted italic border-t border-[var(--line)] pt-3.5">
-              Your request has been saved to Fund Care. The team can review and confirm it from the admin dashboard.
+            <div className="w-14 h-14 rounded-full bg-[#e5f8ec] text-[#168344] flex items-center justify-center mx-auto mb-5 text-2xl">✓</div>
+            <h3 className="text-navy dark:text-ink text-[22px] mb-2.5 font-serif">Your booking message is ready</h3>
+            <p className="text-muted mb-6">WhatsApp should open with your appointment details filled in. Tap <strong>Send</strong> in WhatsApp to submit your request to Fund Care.</p>
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-gold inline-flex">Open WhatsApp message ↗</a>
+            <p className="text-xs text-muted border-t border-[var(--line)] pt-3.5 mt-6">
+              This is an appointment request, not a confirmed booking. Fund Care must reply to confirm your date and time. The request is not stored in the website's admin dashboard yet.
             </p>
             <Link href="/" className="btn-outline inline-flex mt-5">Return home</Link>
           </motion.div>
