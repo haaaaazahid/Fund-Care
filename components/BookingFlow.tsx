@@ -135,7 +135,7 @@ export default function BookingFlow() {
               <div>
                 <label className="block text-[13.5px] text-muted mb-2">Phone</label>
                 <input type="tel" inputMode="numeric" maxLength={18} autoComplete="tel-national" value={phone} onChange={(e) => { const parsed = normalizeIndianPhoneInput(e.target.value); setPhone(parsed.value); setPhoneLengthError(parsed.invalidLength); }} placeholder="10-digit mobile number" aria-describedby="booking-phone-help" className="w-full p-3 border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]" />
-                <p id="booking-phone-help" className="text-xs text-muted mt-1.5">Enter your 10-digit Indian mobile number without +91. OTP verification is not enabled.</p>
+                <p id="booking-phone-help" className="text-xs text-muted mt-1.5">{phoneLengthError ? 'Enter only 10 digits. Do not include a country code.' : 'Enter your 10-digit Indian mobile number without +91. OTP verification is not enabled.'}</p>
               </div>
             </div>
             <div className="mb-4.5">
