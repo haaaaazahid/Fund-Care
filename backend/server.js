@@ -132,6 +132,7 @@ app.get('/health', async (req, res) => {
 app.post('/', async (req, res) => {
   try {
     const body = parseBody(req);
+    req.body = body;
     const action = clean(body.action, 80);
 
     if (action === 'createLead') {
