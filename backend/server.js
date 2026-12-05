@@ -180,7 +180,8 @@ async function initializeDatabase() {
       message TEXT NOT NULL DEFAULT '',
       status TEXT NOT NULL DEFAULT 'New',
       source TEXT NOT NULL DEFAULT 'Contact page',
-      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      consent_at TIMESTAMPTZ
     );
     CREATE TABLE IF NOT EXISTS appointments (
       id TEXT PRIMARY KEY,
@@ -192,8 +193,11 @@ async function initializeDatabase() {
       email TEXT NOT NULL,
       notes TEXT NOT NULL DEFAULT '',
       status TEXT NOT NULL DEFAULT 'Pending',
-      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      consent_at TIMESTAMPTZ
     );
+    ALTER TABLE leads ADD COLUMN IF NOT EXISTS consent_at TIMESTAMPTZ;
+    ALTER TABLE appointments ADD COLUMN IF NOT EXISTS consent_at TIMESTAMPTZ;
     CREATE INDEX IF NOT EXISTS leads_created_at_idx ON leads (created_at DESC);
     CREATE INDEX IF NOT EXISTS appointments_created_at_idx ON appointments (created_at DESC);
   `);
@@ -229,11 +233,12 @@ app.post('/', (req, res, next) => {
 
     if (action === 'createLead') {
       required(body, ['name', 'phone', 'email']);
+      if (body.consent !== true) throw Object.assign(new Error('Please accept the privacy notice to submit this enquiry.'), { status: 400 });
       validatePhone(body.phone);
       validateEmail(body.email);
       const id = `lead_${randomUUID()}`;
       await pool.query(
-        'INSERT INTO leads (id, name, phone, email, service, message) VALUES ($1,$2,$3,$4,$5,$6)',
+        'INSERT INTO leads (id, name, phone, email, service, message, consent_at) VALUES ($1,$2,$3,$4,$5,$6,NOW())',
         [id, clean(body.name, 160), clean(body.phone, 10), clean(body.email, 254), clean(body.service, 160), clean(body.message)]
       );
       await notifyAdmin('New Fund Care enquiry', [
@@ -251,12 +256,13 @@ app.post('/', (req, res, next) => {
 
     if (action === 'createAppointment') {
       required(body, ['service', 'date', 'time', 'name', 'phone', 'email']);
+      if (body.consent !== true) throw Object.assign(new Error('Please accept the privacy notice to submit this appointment request.'), { status: 400 });
       validatePhone(body.phone);
       validateEmail(body.email);
       validateAppointment(body);
       const id = `appt_${randomUUID()}`;
       await pool.query(
-        'INSERT INTO appointments (id, service, date, time, name, phone, email, notes) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)',
+        'INSERT INTO appointments (id, service, date, time, name, phone, email, notes, consent_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,NOW())',
         [id, clean(body.service, 160), clean(body.date, 20), clean(body.time, 40), clean(body.name, 160), clean(body.phone, 10), clean(body.email, 254), clean(body.notes)]
       );
       await notifyAdmin('New Fund Care appointment request', [
