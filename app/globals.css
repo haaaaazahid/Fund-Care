@@ -23,10 +23,11 @@
   --bg: #071426;
   --surface: #0d2037;
   --navy: #0b1d33;
-  --ink: #edf1f5;
-  --muted: #a5b2c1;
+  --ink: #f3f6fa;
+  --muted: #b8c4d2;
   --line: rgba(210, 220, 232, .13);
-  --gold: #d7b66e;
+  --gold: #e0c27d;
+  --gold-dark: #e0c27d;
   --gold-pale: #152a42;
   --paper: #0d2037;
   --ivory: #071426;
@@ -144,4 +145,39 @@ body::after {
 .dark body::after { opacity: .035; filter: grayscale(1) invert(1); }
 @media (max-width: 700px) {
   body::after { width: 72vw; left: 50%; top: 52%; opacity: .02; }
+}
+
+
+/* Dark-mode readability: muted utility text must remain readable on navy surfaces. */
+.dark {
+  text-rendering: optimizeLegibility;
+}
+.dark [class~="text-gray-400"],
+.dark [class~="text-gray-500"],
+.dark [class~="text-gray-600"],
+.dark [class~="text-slate-400"],
+.dark [class~="text-slate-500"],
+.dark [class~="text-slate-600"],
+.dark [class~="text-zinc-400"],
+.dark [class~="text-zinc-500"],
+.dark [class~="text-neutral-400"],
+.dark [class~="text-neutral-500"] {
+  color: #b8c6d6 !important;
+}
+.dark [class*="text-white/30"],
+.dark [class*="text-white/35"],
+.dark [class*="text-white/40"],
+.dark [class*="text-white/45"],
+.dark [class*="text-white/50"],
+.dark [class*="text-white/55"],
+.dark [class*="text-white/60"] {
+  color: rgba(255,255,255,.78) !important;
+}
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #9eafc2;
+  opacity: 1;
+}
+.dark :disabled {
+  opacity: .72;
 }
