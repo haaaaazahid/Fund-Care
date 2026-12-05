@@ -56,7 +56,7 @@ export default function BookingFlow() {
     setSubmitting(true);
     submitAppointment({ service, date, time: slot, name: name.trim(), phone, email: email.trim(), notes, consent: true })
       .then(() => {
-        setSummary(`${service} on ${date} at ${slot}, for ${name}. Your appointment request has been received.`);
+        setSummary(`${service} on ${date} at ${slot}, for ${name}. Your discussion request has been received. The team will contact you to confirm availability.`);
         setStep(5);
       })
       .catch((error) => alert(error instanceof Error ? error.message : 'Could not submit booking. Please try again.'))
@@ -74,8 +74,8 @@ export default function BookingFlow() {
       <AnimatePresence mode="wait">
         {step === 1 && (
           <motion.div key="s1" {...fade}>
-            <h3 className="mb-1.5 text-navy dark:text-ink text-[19px] font-serif">1. Choose a service</h3>
-            <p className="text-muted text-[13.5px] mb-5">Select the area you'd like to discuss.</p>
+            <h3 className="mb-1.5 text-navy dark:text-ink text-[19px] font-serif">1. Choose a topic</h3>
+            <p className="text-muted text-[13.5px] mb-5">Select the financial topic you would like to discuss.</p>
             <div className="grid sm:grid-cols-2 gap-3">
               {services.map((s) => (
                 <div
@@ -152,7 +152,7 @@ export default function BookingFlow() {
             </label>
             <div className="flex justify-between mt-7">
               <button className="btn-outline" onClick={() => setStep(3)}>Back</button>
-              <button className="btn-gold" onClick={confirm} disabled={submitting}>{submitting ? 'Submitting…' : 'Confirm booking'}</button>
+              <button className="btn-gold" onClick={confirm} disabled={submitting}>{submitting ? 'Submitting…' : 'Send request'}</button>
             </div>
           </motion.div>
         )}
