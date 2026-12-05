@@ -133,6 +133,7 @@ export default function LogoIntro() {
   }, []);
 
   const closeIntro = () => {
+    stopIntroSound();
     try {
       window.sessionStorage.setItem('fc-intro-seen', '1');
     } catch {
