@@ -52,9 +52,10 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const article = articles[params.slug as Slug];
+  const { slug } = await params;
+  const article = articles[slug as Slug];
   if (!article) return { title: 'Insight not found — Fund Care' };
   return {
     title: `${article.title} — Fund Care`,
@@ -62,8 +63,13 @@ export async function generateMetadata({
   };
 }
 
-export default function ArticlePage({ params }: { params: { slug: string } }) {
-  const article: Article | undefined = articles[params.slug as Slug];
+export default async function ArticlePage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const article: Article | undefined = articles[slug as Slug];
   if (!article) notFound();
 
   return (
