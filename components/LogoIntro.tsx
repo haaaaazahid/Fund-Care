@@ -141,18 +141,18 @@ export default function LogoIntro() {
              which always centers on the true render width, regardless of
              container/transform quirks upstream. Sizes trimmed down a
              notch (was 66vw/61vw/55vw rings, 31vw logo). */}
-          <div className="relative flex h-[min(90vh,820px)] w-[min(94vw,820px)] -translate-y-[3vh] flex-col items-center justify-center">
-            <div className="relative flex h-[min(58vw,460px)] w-[min(58vw,460px)] items-center justify-center">
+          <div className="relative flex min-h-[100svh] w-full max-w-[820px] flex-col items-center justify-center px-2 py-16 sm:px-4 sm:py-12">
+            <div className="relative flex h-[min(78vw,54svh,460px)] w-[min(78vw,54svh,460px)] shrink-0 items-center justify-center">
               {/* Perfect orbital system — CSS positioning avoids SVG hydration drift. */}
               <motion.div
-                className="absolute h-[min(58vw,460px)] w-[min(58vw,460px)] rounded-full border border-white/[0.06]"
+                className="absolute inset-0 rounded-full border border-white/[0.06]"
                 initial={{ opacity: 0, scale: 0.82 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 1.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
               />
 
               <motion.div
-                className="absolute h-[min(53vw,425px)] w-[min(53vw,425px)] rounded-full border border-[#c9a227]/25"
+                className="absolute inset-[3.8%] rounded-full border border-[#c9a227]/25"
                 initial={{ opacity: 0, scale: 0.75, rotate: -20 }}
                 animate={{ opacity: [0, 1, 0.55], scale: 1, rotate: 340 }}
                 transition={{
@@ -170,7 +170,7 @@ export default function LogoIntro() {
                  upright and readable the whole way around instead of
                  tumbling. */}
               <motion.div
-                className="absolute h-[min(48vw,380px)] w-[min(48vw,380px)]"
+                className="absolute inset-[8.5%]"
                 initial={{ opacity: 0, scale: 0.72, rotate: -30 }}
                 animate={{ opacity: 1, scale: 1, rotate: 330 }}
                 transition={{
@@ -186,7 +186,7 @@ export default function LogoIntro() {
                   return (
                     <motion.div
                       key={angle}
-                      className="absolute left-1/2 top-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#f4d976]/70 bg-[radial-gradient(circle_at_35%_30%,#fff1a8_0%,#d7ad32_38%,#9b7417_100%)] shadow-[0_0_18px_rgba(201,162,39,.22)]"
+                      className="absolute left-1/2 top-1/2 h-[clamp(22px,4.2vmin,36px)] w-[clamp(22px,4.2vmin,36px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#f4d976]/70 bg-[radial-gradient(circle_at_35%_30%,#fff1a8_0%,#d7ad32_38%,#9b7417_100%)] shadow-[0_0_18px_rgba(201,162,39,.22)]"
                       style={{ left: `${x}%`, top: `${y}%` }}
                       initial={{ opacity: 0, scale: 0.2 }}
                       animate={{ opacity: 1, scale: [0.9, 1, 0.96, 1] }}
@@ -217,7 +217,7 @@ export default function LogoIntro() {
                 transition={{ delay: 1.0, duration: 1.35, ease: [0.16, 1, 0.3, 1] }}
               >
                 <motion.div
-                  className="relative h-[clamp(190px,27vw,270px)] w-[clamp(190px,27vw,270px)]"
+                  className="relative h-[54%] w-[54%] shrink-0"
                   animate={{ y: [0, -5, 0] }}
                   transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
                 >
@@ -259,14 +259,14 @@ export default function LogoIntro() {
                instead of left-1/2 + a negative transform. This always
                centers on the actual rendered width, so it can't drift
                off-axis the way transform-based centering can. */}
-            <div className="mt-10 flex w-full justify-center px-4">
+            <div className="mt-[clamp(16px,3vh,32px)] flex w-full justify-center px-3">
               <motion.div
-                className="w-[min(88vw,520px)] text-center"
+                className="w-[min(90vw,520px)] text-center"
                 initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 transition={{ delay: 2.85, duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
               >
-                <div className="font-serif text-[clamp(27px,4.5vw,44px)] font-medium tracking-[0.24em] text-[#f7efd9]">FUND CARE</div>
+                <div className="font-serif text-[clamp(23px,4.5vw,44px)] font-medium tracking-[0.18em] text-[#f7efd9]">FUND CARE</div>
                 <motion.div
                   className="mx-auto mt-3 h-px w-24 bg-gradient-to-r from-transparent via-[#d9b74b] to-transparent"
                   initial={{ scaleX: 0, opacity: 0 }}
@@ -274,7 +274,7 @@ export default function LogoIntro() {
                   transition={{ delay: 3.25, duration: 0.8, ease: 'easeOut' }}
                 />
                 <motion.p
-                  className="mt-3 px-3 font-serif text-[clamp(12px,1.55vw,15px)] italic tracking-[0.1em] text-[#d9bd6b]"
+                  className="mt-3 px-2 font-serif text-[clamp(12px,1.55vw,15px)] italic tracking-[0.06em] text-[#f0d78f]"
                   initial={{ opacity: 0, y: 5 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 3.5, duration: 0.8 }}
@@ -282,7 +282,7 @@ export default function LogoIntro() {
                   Invest today for better tomorrow.
                 </motion.p>
                 <motion.div
-                  className="mt-4 text-[9px] uppercase tracking-[0.48em] text-white/30"
+                  className="mt-4 text-[9px] uppercase tracking-[0.32em] text-white/65"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 4.4, duration: 1 }}
@@ -295,7 +295,7 @@ export default function LogoIntro() {
 
           <button
             type="button"
-            className="absolute bottom-6 right-6 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs text-[#f3e9c7]/75 backdrop-blur-md transition hover:bg-white/10 hover:text-white"
+            className="absolute bottom-4 right-4 rounded-full border border-white/25 bg-[#10243b]/85 px-3 py-2 text-xs text-[#fff4d5] backdrop-blur-md transition hover:bg-white/10 hover:text-white sm:bottom-6 sm:right-6"
             onClick={() => {
               setSoundOn((value) => !value);
               if (!soundOn) playSoundSequence();
@@ -307,7 +307,7 @@ export default function LogoIntro() {
 
           <button
             type="button"
-            className="absolute bottom-6 left-6 border-b border-white/15 pb-1 text-xs tracking-wide text-white/35 transition hover:text-white/75"
+            className="absolute bottom-4 left-4 border-b border-white/25 pb-1 text-xs tracking-wide text-white/75 transition hover:text-white sm:bottom-6 sm:left-6"
             onClick={closeIntro}
           >
             Skip intro
