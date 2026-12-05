@@ -19,7 +19,7 @@ export default function ServicesPage() {
         <section key={s.slug} id={s.slug} className="border-t border-[var(--line)] py-16">
           <div className="wrap">
             <Reveal className="max-w-[600px] mb-10">
-              <div className="section-kicker">Service</div>
+              <div className="section-kicker">Topic</div>
               <h2 className="text-[clamp(28px,3.4vw,38px)] text-navy dark:text-ink font-serif">{s.name}</h2>
               <p className="text-muted mt-3.5">{s.description}</p>
             </Reveal>
