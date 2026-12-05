@@ -16,29 +16,29 @@ export default function Hero() {
     <section className="relative isolate overflow-hidden bg-[#081b33] text-white">
       <div className="hero-grid pointer-events-none absolute inset-0" />
       <div className="hero-orb pointer-events-none absolute -right-40 -top-40 h-[680px] w-[680px] rounded-full" />
-      <div className="wrap relative grid min-h-[690px] items-center gap-14 py-20 lg:grid-cols-[1.05fr_.95fr] lg:py-24">
+      <div className="wrap relative grid min-h-0 items-center gap-10 py-14 md:min-h-[690px] md:gap-14 md:py-20 lg:grid-cols-[1.05fr_.95fr] lg:py-24">
         <div className="relative z-10">
           <motion.div {...rise(.05)} className="mb-7 inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/[.04] px-4 py-2 text-[10px] font-semibold uppercase tracking-[.22em] text-[#e4cb91]">
             <span className="eyebrow-dot" /> Financial clarity for every chapter
           </motion.div>
-          <motion.h1 {...rise(.16)} className="max-w-[760px] font-serif text-[clamp(3.3rem,7vw,6.7rem)] leading-[.98] tracking-[-.055em]">
+          <motion.h1 {...rise(.16)} className="max-w-[760px] font-serif text-[clamp(2.85rem,11vw,4.4rem)] leading-[1.02] tracking-[-.055em] md:text-[clamp(3.3rem,7vw,6.7rem)] md:leading-[.98]">
             Your future deserves <em className="font-normal text-[#d9bb78]">a plan.</em>
           </motion.h1>
-          <motion.p {...rise(.28)} className="mt-8 max-w-[550px] text-base leading-8 text-white/65 md:text-lg">
+          <motion.p {...rise(.28)} className="mt-5 max-w-[550px] text-sm leading-7 text-white/70 sm:mt-8 sm:text-base sm:leading-8 md:text-lg">
             Bring your goals, priorities and questions into focus. Explore a more considered approach to investing, protection and long-term financial planning.
           </motion.p>
-          <motion.div {...rise(.4)} className="mt-9 flex flex-wrap gap-3">
+          <motion.div {...rise(.4)} className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
             <Link href="/book-appointment" className="btn-gold">Arrange a consultation <span aria-hidden>↗</span></Link>
             <Link href="/services" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:border-[#d9bb78] hover:bg-white/[.06]">Explore our services</Link>
           </motion.div>
-          <motion.div {...rise(.52)} className="mt-14 flex flex-wrap gap-x-7 gap-y-3 border-t border-white/15 pt-6 text-xs text-white/55">
+          <motion.div {...rise(.52)} className="mt-9 flex flex-wrap gap-x-5 gap-y-3 border-t border-white/15 pt-5 text-[11px] text-white/65 sm:mt-14 sm:gap-x-7 sm:pt-6 sm:text-xs">
             <span className="flex items-center gap-2"><span className="eyebrow-dot" /> Goal-led conversations</span>
             <span className="flex items-center gap-2"><span className="eyebrow-dot" /> Clear planning process</span>
             <span className="flex items-center gap-2"><span className="eyebrow-dot" /> Informed decisions</span>
           </motion.div>
         </div>
 
-        <motion.div {...rise(.35)} className="relative mx-auto w-full max-w-[530px]">
+        <motion.div {...rise(.35)} className="relative mx-auto hidden w-full max-w-[530px] md:block">
           <div className="absolute -inset-7 rounded-[36px] border border-white/10" />
           <div className="surface-panel relative overflow-hidden rounded-[28px] p-7 md:p-9">
             <div className="absolute right-0 top-0 h-56 w-56 rounded-full bg-[#c8a45d]/10 blur-3xl" />
@@ -82,8 +82,13 @@ export default function Hero() {
             <div className="mt-1 font-serif text-xl text-[#e3c987]">Clarity over noise.</div>
           </div>
         </motion.div>
+        <div className="flex flex-wrap gap-2 md:hidden">
+          {["Goal-led planning", "Clear next steps", "Informed decisions"].map((item) => (
+            <span key={item} className="rounded-full border border-white/20 bg-white/[.06] px-3 py-2 text-[11px] text-white/80">{item}</span>
+          ))}
+        </div>
       </div>
-      <div className="relative border-t border-white/10 py-5">
+      <div className="relative border-t border-white/10 py-4 sm:py-5">
         <div className="wrap overflow-hidden">
           <div className="marquee-track flex w-max items-center gap-10 whitespace-nowrap text-[10px] font-semibold uppercase tracking-[.22em] text-white/35">
             {[...services, ...services].map((s, i) => <span key={`${s}-${i}`} className="flex items-center gap-10">{s}<i className="h-1 w-1 rounded-full bg-[#c8a45d]" /></span>)}
