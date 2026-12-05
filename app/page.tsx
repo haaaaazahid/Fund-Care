@@ -122,7 +122,7 @@ export default function HomePage() {
             <h2 className="max-w-[700px] font-serif text-4xl leading-tight tracking-tight text-[#10243b] dark:text-white md:text-5xl">You do not need every answer before you begin.</h2>
             <p className="mt-4 max-w-[600px] leading-7 text-[#5d6875] dark:text-white/55">Bring your questions. The first step is understanding what matters to you.</p>
           </Reveal>
-          <Reveal><Link href="/book-appointment" className="btn-gold whitespace-nowrap">Book a consultation <span>↗</span></Link></Reveal>
+          <Reveal><Link href="/book-appointment" className="btn-gold whitespace-nowrap">Request a conversation <span>↗</span></Link></Reveal>
         </div>
       </section>
 
