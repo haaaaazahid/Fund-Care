@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { services } from '@/lib/services';
 import { submitAppointment } from '@/lib/api';
+import { isValidIndianMobile, normalizeIndianPhoneInput } from '@/lib/phone';
 
 const SLOTS = ['10:00 AM', '11:00 AM', '12:00 PM', '2:00 PM', '3:00 PM', '4:30 PM'];
 
@@ -14,14 +15,6 @@ function getLocalDateString() {
   const month = String(today.getMonth() + 1).padStart(2, '0');
   const day = String(today.getDate()).padStart(2, '0');
   return year + '-' + month + '-' + day;
-}
-
-function normalizePhone(value: string) {
-  return value.replace(/\D/g, '').slice(0, 10);
-}
-
-function isValidPhone(value: string) {
-  return /^[6-9]\d{9}$/.test(normalizePhone(value));
 }
 
 function isValidEmail(value: string) {
@@ -35,6 +28,7 @@ export default function BookingFlow() {
   const [slot, setSlot] = useState<string | null>(null);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [phoneLengthError, setPhoneLengthError] = useState(false);
   const [email, setEmail] = useState('');
   const [notes, setNotes] = useState('');
   const [summary, setSummary] = useState('');
@@ -46,7 +40,7 @@ export default function BookingFlow() {
       alert('Please fill in name, phone, and email.');
       return;
     }
-    if (!isValidPhone(phone)) {
+    if (!isValidIndianMobile(phone, phoneLengthError)) {
       alert('Enter a valid 10-digit Indian mobile number.');
       return;
     }
@@ -60,7 +54,7 @@ export default function BookingFlow() {
     }
     if (!service || !date || !slot || submitting) return;
     setSubmitting(true);
-    submitAppointment({ service, date, time: slot, name: name.trim(), phone: normalizePhone(phone), email: email.trim(), notes, consent: true })
+    submitAppointment({ service, date, time: slot, name: name.trim(), phone, email: email.trim(), notes, consent: true })
       .then(() => {
         setSummary(`${service} on ${date} at ${slot}, for ${name}. Your appointment request has been received.`);
         setStep(5);
@@ -140,7 +134,7 @@ export default function BookingFlow() {
               </div>
               <div>
                 <label className="block text-[13.5px] text-muted mb-2">Phone</label>
-                <input type="tel" inputMode="numeric" maxLength={10} autoComplete="tel-national" value={phone} onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))} placeholder="10-digit mobile number" aria-describedby="booking-phone-help" className="w-full p-3 border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]" />
+                <input type="tel" inputMode="numeric" maxLength={18} autoComplete="tel-national" value={phone} onChange={(e) => { const parsed = normalizeIndianPhoneInput(e.target.value); setPhone(parsed.value); setPhoneLengthError(parsed.invalidLength); }} placeholder="10-digit mobile number" aria-describedby="booking-phone-help" className="w-full p-3 border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]" />
                 <p id="booking-phone-help" className="text-xs text-muted mt-1.5">Enter your 10-digit Indian mobile number without +91. OTP verification is not enabled.</p>
               </div>
             </div>
