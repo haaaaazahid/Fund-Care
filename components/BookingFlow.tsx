@@ -160,10 +160,10 @@ export default function BookingFlow() {
         {step === 5 && (
           <motion.div key="s5" {...fade} className="text-center py-10 px-4">
             <div className="w-14 h-14 rounded-full bg-gold-pale text-gold-dark flex items-center justify-center mx-auto mb-5 text-2xl">✓</div>
-            <h3 className="text-navy dark:text-ink text-[22px] mb-2.5 font-serif">Appointment requested</h3>
+            <h3 className="text-navy dark:text-ink text-[22px] mb-2.5 font-serif">Discussion request received</h3>
             <p className="text-muted mb-6">{summary}</p>
             <p className="text-xs text-muted italic border-t border-[var(--line)] pt-3.5">
-              Your request has been saved to Fund Care. The team can review and confirm it from the admin dashboard.
+              Your request has been saved to Fund Care. The team can review it and contact you to confirm availability.
             </p>
             <Link href="/" className="btn-outline inline-flex mt-5">Return home</Link>
           </motion.div>
