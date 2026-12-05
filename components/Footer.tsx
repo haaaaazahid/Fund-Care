@@ -18,8 +18,8 @@ export default function Footer() {
           <div className="grid gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
             <div>
               <Link href="/" className="font-serif text-2xl text-white">Fund Care<span className="text-[#d9bb78]">.</span></Link>
-              <p className="mt-4 max-w-[280px] text-sm leading-6 text-white/50">Thoughtful conversations about financial planning, protection and long-term goals.</p>
-              <p className="mt-5 max-w-[280px] text-xs leading-5 text-white/35">Please verify all business and regulatory details before relying on this website for financial services.</p>
+              <p className="mt-4 max-w-[280px] text-sm leading-6 text-white/50">Educational conversations about financial topics, protection concepts and long-term goals.</p>
+              <p className="mt-5 max-w-[280px] text-xs leading-5 text-white/35">Website content is general information. Do not treat it as personalised investment, insurance, tax or legal advice. Verify the business’s relevant authorisations before engaging any regulated service.</p>
             </div>
             <div>
               <h3 className="mb-5 text-xs font-semibold uppercase tracking-[.18em] text-[#d9bb78]">Explore</h3>
