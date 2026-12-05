@@ -27,9 +27,10 @@ async function request<T>(action: string, payload: Record<string, unknown> = {})
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify({ action, ...payload }),
   });
-  if (!response.ok) throw new Error(`API request failed (${response.status}).`);
-  const data = await response.json();
-  if (!data?.ok) throw new Error(data?.error || 'API request failed.');
+  const data = await response.json().catch(() => null);
+  if (!response.ok || !data?.ok) {
+    throw new Error(data?.error || `API request failed (${response.status}).`);
+  }
   return data as T;
 }
 
