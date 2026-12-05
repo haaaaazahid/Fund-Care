@@ -7,6 +7,7 @@ on:
     paths:
       - package.json
       - .github/workflows/dependency-lock-refresh.yml
+      - app/insights/[slug]/page.tsx
 
 permissions:
   contents: write
