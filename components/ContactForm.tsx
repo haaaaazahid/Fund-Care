@@ -93,9 +93,9 @@ export default function ContactForm() {
         <input id="contact-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full border border-[var(--line)] bg-[var(--bg)] p-3 text-[var(--ink)]" />
       </div>
       <div className="mb-4.5">
-        <label htmlFor="contact-service" className="mb-2 block text-[13.5px] text-muted">Which service are you interested in?</label>
+        <label htmlFor="contact-service" className="mb-2 block text-[13.5px] text-muted">Which financial topic are you interested in?</label>
         <select id="contact-service" value={service} onChange={(e) => setService(e.target.value)} className="w-full border border-[var(--line)] bg-[var(--bg)] p-3 text-[var(--ink)]">
-          <option value="">Select a service</option>
+          <option value="">Select a topic</option>
           {services.map((s) => <option key={s.slug}>{s.name}</option>)}
           <option>General enquiry</option>
         </select>
