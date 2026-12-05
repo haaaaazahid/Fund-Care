@@ -31,6 +31,9 @@ Keep the existing Render PostgreSQL database and configure these environment var
 - `ADMIN_PASSWORD`: strong admin password, at least 12 characters
 - `ALLOWED_ORIGINS`: `https://fund-care-two.vercel.app` plus any other trusted frontend origin
 - `NODE_ENV`: `production`
+- `RESEND_API_KEY`: optional Resend API key for admin email notifications
+- `ADMIN_NOTIFICATION_EMAIL`: optional inbox that receives new enquiry and appointment alerts
+- `NOTIFICATION_FROM_EMAIL`: optional sender address on a domain verified with Resend
 
 Render supplies `PORT` automatically. Check `/health`; it should report that the database is connected.
 
@@ -62,3 +65,8 @@ npm run dev
 ```
 
 Copy `backend/.env.example` to `backend/.env` and fill in local database credentials and secrets before starting the API.
+
+
+## Admin email notifications
+
+New enquiries and appointment requests are always stored in PostgreSQL and visible at `/admin`. Optional email alerts are sent through Resend when all three variables are configured on the Render backend: `RESEND_API_KEY`, `ADMIN_NOTIFICATION_EMAIL`, and `NOTIFICATION_FROM_EMAIL`. The sender domain must be verified with Resend. Email delivery is best-effort and does not block saving a booking.
