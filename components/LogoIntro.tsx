@@ -223,6 +223,9 @@ export default function LogoIntro() {
                 aria-hidden="true"
               />
 
+              {/* A warm medallion gives the logo's soft white halo a clean, intentional edge on the dark intro canvas. */}
+              <div className="pointer-events-none absolute inset-[12%] rounded-full border border-[#d9bb78]/35 bg-[#f7f5ef] shadow-[0_18px_70px_rgba(0,0,0,.32)]" aria-hidden="true" />
+
               {/* Coins orbit first, then disappear as the real mark assembles. */}
               <motion.div
                 className="absolute inset-0"
