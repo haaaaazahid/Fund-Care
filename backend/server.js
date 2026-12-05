@@ -76,7 +76,7 @@ function clean(value, max = 5000) {
 }
 
 function validatePhone(value) {
-  const phone = clean(value, 10);
+  const phone = String(value ?? '').trim();
   if (!/^[6-9]\d{9}$/.test(phone)) {
     throw Object.assign(new Error('Enter a valid 10-digit Indian mobile number.'), { status: 400 });
   }
@@ -94,7 +94,7 @@ function validateAppointment(body) {
     throw Object.assign(new Error('Choose a valid Fund Care service.'), { status: 400 });
   }
   const date = clean(body.date, 20);
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     throw Object.assign(new Error('Choose a valid appointment date.'), { status: 400 });
   }
   const parsed = new Date(date + 'T00:00:00.000Z');
@@ -250,7 +250,7 @@ app.post('/', (req, res, next) => {
         'Service: ' + clean(body.service, 160),
         'Message: ' + clean(body.message),
         'Reference: ' + id,
-      ].join('\\n'));
+      ].join('\n'));
       return res.status(201).json({ ok: true, id });
     }
 
@@ -276,7 +276,7 @@ app.post('/', (req, res, next) => {
         'Preferred time: ' + clean(body.time, 40),
         'Notes: ' + clean(body.notes),
         'Reference: ' + id,
-      ].join('\\n'));
+      ].join('\n'));
       return res.status(201).json({ ok: true, id });
     }
 
