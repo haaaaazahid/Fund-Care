@@ -58,7 +58,7 @@ export default function ContactForm() {
       <div className="card p-6 text-center sm:p-10">
         <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-gold-pale text-2xl text-gold-dark">✓</div>
         <h3 className="mb-2.5 font-serif text-xl text-navy dark:text-ink">Enquiry received</h3>
-        <p className="text-muted">Your enquiry has been sent securely to Fund Care. The team can review it from the admin dashboard.</p>
+        <p className="text-muted">Your enquiry has been received and stored for the Fund Care team to review from the admin dashboard.</p>
         <Link href="/" className="btn-outline mt-6 inline-flex">Return home</Link>
       </div>
     );
