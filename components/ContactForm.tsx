@@ -19,6 +19,8 @@ function isValidEmail(value: string) {
 
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [consent, setConsent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -38,15 +40,23 @@ export default function ContactForm() {
       alert('Enter a valid email address.');
       return;
     }
+    if (!consent) {
+      alert('Please read and accept the privacy policy before submitting.');
+      return;
+    }
+    if (submitting) return;
+    setSubmitting(true);
     submitLead({
       name: name.trim(),
       phone: normalizePhone(phone),
       email: email.trim(),
       service,
       message,
+      consent: true,
     })
       .then(() => setSubmitted(true))
-      .catch((error) => alert(error instanceof Error ? error.message : 'Could not send enquiry. Please try again.'));
+      .catch((error) => alert(error instanceof Error ? error.message : 'Could not send enquiry. Please try again.'))
+      .finally(() => setSubmitting(false));
   }
 
   if (submitted) {
@@ -100,7 +110,11 @@ export default function ContactForm() {
         <label htmlFor="contact-message" className="mb-2 block text-[13.5px] text-muted">Message</label>
         <textarea id="contact-message" value={message} onChange={(e) => setMessage(e.target.value)} className="min-h-[100px] w-full border border-[var(--line)] bg-[var(--bg)] p-3 text-[var(--ink)]" />
       </div>
-      <button type="button" className="btn-gold" onClick={submit}>Send enquiry</button>
+      <label className="mb-5 flex items-start gap-2.5 text-xs leading-5 text-muted">
+        <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 accent-[var(--gold-dark)]" />
+        <span>I have read the <Link href="/privacy-policy" className="underline text-gold-dark dark:text-gold">Privacy Policy</Link> and agree that Fund Care may use these details to respond to my enquiry.</span>
+      </label>
+      <button type="button" className="btn-gold" onClick={submit} disabled={submitting}>{submitting ? 'Sending…' : 'Send enquiry'}</button>
     </div>
   );
 }
