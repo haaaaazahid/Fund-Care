@@ -17,14 +17,11 @@ function getLocalDateString() {
 }
 
 function normalizePhone(value: string) {
-  return value.replace(/[\s()-]/g, '');
+  return value.replace(/\D/g, '').slice(0, 10);
 }
 
 function isValidPhone(value: string) {
-  const phone = normalizePhone(value);
-  if (/^[6-9]\d{9}$/.test(phone)) return true;
-  if (/^\+91[6-9]\d{9}$/.test(phone)) return true;
-  return /^\+[1-9]\d{7,14}$/.test(phone);
+  return /^[6-9]\d{9}$/.test(normalizePhone(value));
 }
 
 function isValidEmail(value: string) {
@@ -48,7 +45,7 @@ export default function BookingFlow() {
       return;
     }
     if (!isValidPhone(phone)) {
-      alert('Enter a valid 10-digit Indian mobile number or an international number with country code (for example, +91 9876543210).');
+      alert('Enter a valid 10-digit Indian mobile number.');
       return;
     }
     if (!isValidEmail(email)) {
@@ -135,8 +132,8 @@ export default function BookingFlow() {
               </div>
               <div>
                 <label className="block text-[13.5px] text-muted mb-2">Phone</label>
-                <input type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value.replace(/[^0-9+()\s-]/g, ''))} placeholder="9876543210 or +91 9876543210" aria-describedby="booking-phone-help" className="w-full p-3 border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]" />
-                <p id="booking-phone-help" className="text-xs text-muted mt-1.5">Use a 10-digit Indian mobile number or include your country code. OTP verification is not enabled.</p>
+                <input type="tel" inputMode="numeric" maxLength={10} autoComplete="tel-national" value={phone} onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))} placeholder="10-digit mobile number" aria-describedby="booking-phone-help" className="w-full p-3 border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]" />
+                <p id="booking-phone-help" className="text-xs text-muted mt-1.5">Enter your 10-digit Indian mobile number without +91. OTP verification is not enabled.</p>
               </div>
             </div>
             <div className="mb-4.5">
