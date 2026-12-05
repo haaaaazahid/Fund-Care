@@ -70,6 +70,7 @@ function doPost(e) {
 
 function createLead_(b) {
   requireFields_(b, ['name', 'phone', 'email']);
+  validatePhone_(b.phone);
   const id = 'lead_' + Utilities.getUuid();
   const sheet = spreadsheet_().getSheetByName(SHEETS.LEADS) || (setupSheets(), spreadsheet_().getSheetByName(SHEETS.LEADS));
   sheet.appendRow([id, clean_(b.name), clean_(b.phone), clean_(b.email), clean_(b.service), clean_(b.message), 'New', 'Contact page', new Date()]);
@@ -78,6 +79,7 @@ function createLead_(b) {
 
 function createAppointment_(b) {
   requireFields_(b, ['service', 'date', 'time', 'name', 'phone', 'email']);
+  validatePhone_(b.phone);
   const id = 'appt_' + Utilities.getUuid();
   const sheet = spreadsheet_().getSheetByName(SHEETS.APPOINTMENTS) || (setupSheets(), spreadsheet_().getSheetByName(SHEETS.APPOINTMENTS));
   sheet.appendRow([id, clean_(b.service), clean_(b.date), clean_(b.time), clean_(b.name), clean_(b.phone), clean_(b.email), clean_(b.notes), 'Pending', new Date()]);
@@ -133,6 +135,15 @@ function requireAdmin_(token) {
 
 function requireFields_(body, fields) {
   fields.forEach(field => { if (!String(body[field] || '').trim()) throw new Error('Missing required field: ' + field); });
+}
+
+function validatePhone_(value) {
+  const phone = String(value || '').replace(/[\\s()-]/g, '');
+  const validIndian = /^[6-9]\\d{9}$/.test(phone) || /^\\+91[6-9]\\d{9}$/.test(phone);
+  const validInternational = /^\\+[1-9]\\d{7,14}$/.test(phone);
+  if (!validIndian && !validInternational) {
+    throw new Error('Enter a valid 10-digit Indian mobile number or an international number with country code.');
+  }
 }
 
 function clean_(value) {
