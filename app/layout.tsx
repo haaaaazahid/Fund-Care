@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { ThemeProvider } from '@/lib/theme-provider';
+import LogoIntro from '@/components/LogoIntro';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import WhatsAppFloater from '@/components/WhatsAppFloater';
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className="antialiased">
         <ThemeProvider>
+          <LogoIntro />
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[1000] bg-gold text-navy px-4 py-3">Skip to content</a>
           <Navbar />
           <main id="main">{children}</main>
