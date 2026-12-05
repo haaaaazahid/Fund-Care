@@ -79,7 +79,7 @@ export default function Navbar() {
               {theme === 'dark' ? '☀' : '◐'}
             </button>
             <Link href="/book-appointment" className="hidden md:inline-flex btn-gold">
-              Book a consultation
+              Request a conversation
             </Link>
             <Link href="/admin" className="hidden md:inline-flex btn-outline text-xs">Admin Login</Link>
             <button className="md:hidden text-2xl" aria-label="Open menu" onClick={() => setMobileOpen(true)}>☰</button>
@@ -128,7 +128,7 @@ export default function Navbar() {
               <Link href="/contact" className="mobile-link" onClick={() => setMobileOpen(false)}>Contact</Link>
               <Link href="/admin" className="mobile-link" onClick={() => setMobileOpen(false)}>Admin Login</Link>
               <Link href="/book-appointment" className="btn-gold w-full justify-center mt-5" onClick={() => setMobileOpen(false)}>
-                Book a consultation
+                Request a conversation
               </Link>
             </div>
           </motion.div>
