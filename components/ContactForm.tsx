@@ -85,7 +85,7 @@ export default function ContactForm() {
             aria-describedby="contact-phone-help"
             className="w-full border border-[var(--line)] bg-[var(--bg)] p-3 text-[var(--ink)]"
           />
-          <p id="contact-phone-help" className="mt-1.5 text-xs text-muted">Enter your 10-digit Indian mobile number. Do not include +91.</p>
+          <p id="contact-phone-help" className="mt-1.5 text-xs text-muted">{phoneLengthError ? 'Enter only 10 digits. Do not include a country code.' : 'Enter your 10-digit Indian mobile number.'}</p>
         </div>
       </div>
       <div className="mb-4.5">
