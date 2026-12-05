@@ -8,6 +8,14 @@ import { submitAppointment } from '@/lib/api';
 
 const SLOTS = ['10:00 AM', '11:00 AM', '12:00 PM', '2:00 PM', '3:00 PM', '4:30 PM'];
 
+function getLocalDateString() {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, '0');
+  const day = String(today.getDate()).padStart(2, '0');
+  return year + '-' + month + '-' + day;
+}
+
 function normalizePhone(value: string) {
   return value.replace(/[\s()-]/g, '');
 }
@@ -49,7 +57,7 @@ export default function BookingFlow() {
   }
 
   return (
-    <div className="card max-w-[720px] p-10">
+    <div className="card max-w-[720px] p-5 sm:p-10">
       <div className="flex gap-2 mb-9">
         {[1, 2, 3, 4, 5].map((n) => (
           <span key={n} className={`flex-1 h-[3px] ${n <= step ? 'bg-gold-dark dark:bg-gold' : 'bg-[var(--line)]'}`} />
@@ -82,8 +90,8 @@ export default function BookingFlow() {
         {step === 2 && (
           <motion.div key="s2" {...fade}>
             <h3 className="mb-1.5 text-navy dark:text-ink text-[19px] font-serif">2. Choose a date</h3>
-            <p className="text-muted text-[13.5px] mb-5">Pick any upcoming weekday.</p>
-            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="w-full p-3 border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]" />
+            <p className="text-muted text-[13.5px] mb-5">Choose a preferred date. The team will confirm availability.</p>
+            <input type="date" min={getLocalDateString()} value={date} onChange={(e) => setDate(e.target.value)} className="w-full p-3 border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]" />
             <div className="flex justify-between mt-7">
               <button className="btn-outline" onClick={() => setStep(1)}>Back</button>
               <button className="btn-gold" onClick={() => (date ? setStep(3) : alert('Please choose a date to continue.'))}>Continue</button>
@@ -94,7 +102,7 @@ export default function BookingFlow() {
         {step === 3 && (
           <motion.div key="s3" {...fade}>
             <h3 className="mb-1.5 text-navy dark:text-ink text-[19px] font-serif">3. Choose a time</h3>
-            <p className="text-muted text-[13.5px] mb-5">Available appointment slots for your selected date.</p>
+            <p className="text-muted text-[13.5px] mb-5">Choose a preferred time. The team will confirm availability.</p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               {SLOTS.map((s) => (
                 <div key={s} onClick={() => setSlot(s)} className={`border p-3 text-center text-[13.5px] cursor-pointer ${slot === s ? 'border-gold-dark bg-gold-pale text-gold-dark font-semibold' : 'border-[var(--line)]'}`}>
