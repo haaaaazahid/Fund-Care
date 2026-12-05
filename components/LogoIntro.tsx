@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const INTRO_MS = 8200;
 const COIN_ANGLES = [0, 60, 120, 180, 240, 300];
@@ -18,7 +18,119 @@ function hasSeenIntro() {
 export default function LogoIntro() {
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(false);
   const reducedMotion = useReducedMotion();
+  const introStartedAt = useRef(0);
+  const audioContext = useRef<AudioContext | null>(null);
+
+  function stopIntroSound() {
+    if (audioContext.current) {
+      void audioContext.current.close();
+      audioContext.current = null;
+    }
+    setSoundEnabled(false);
+  }
+
+  async function toggleIntroSound() {
+    if (soundEnabled) {
+      stopIntroSound();
+      return;
+    }
+
+    try {
+      const AudioContextClass = window.AudioContext;
+      const context = new AudioContextClass();
+      audioContext.current = context;
+      await context.resume();
+      setSoundEnabled(true);
+
+      const elapsed = (Date.now() - introStartedAt.current) / 1000;
+      const notes = [
+        { at: 0.48, frequency: 784 },
+        { at: 0.82, frequency: 988 },
+        { at: 1.16, frequency: 1175 },
+        { at: 1.50, frequency: 880 },
+        { at: 1.84, frequency: 1047 },
+        { at: 2.18, frequency: 1319 },
+      ];
+
+      for (const note of notes) {
+        const delay = note.at - elapsed;
+        if (delay < 0) continue;
+        const start = context.currentTime + delay;
+        const oscillator = context.createOscillator();
+        const overtone = context.createOscillator();
+        const gain = context.createGain();
+        const overtoneGain = context.createGain();
+        oscillator.type = 'sine';
+        overtone.type = 'triangle';
+        oscillator.frequency.setValueAtTime(note.frequency, start);
+        overtone.frequency.setValueAtTime(note.frequency * 2.01, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.13, start + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.72);
+        overtoneGain.gain.setValueAtTime(0.0001, start);
+        overtoneGain.gain.exponentialRampToValueAtTime(0.035, start + 0.01);
+        overtoneGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.42);
+        oscillator.connect(gain).connect(context.destination);
+        overtone.connect(overtoneGain).connect(context.destination);
+        oscillator.start(start);
+        overtone.start(start);
+        oscillator.stop(start + 0.75);
+        overtone.stop(start + 0.45);
+      }
+
+      const whooshDelay = 2.55 - elapsed;
+      if (whooshDelay >= 0) {
+        const start = context.currentTime + whooshDelay;
+        const duration = 1.45;
+        const length = Math.floor(context.sampleRate * duration);
+        const buffer = context.createBuffer(1, length, context.sampleRate);
+        const channel = buffer.getChannelData(0);
+        for (let i = 0; i < length; i += 1) {
+          const fadeIn = Math.min(1, i / (length * 0.2));
+          const fadeOut = Math.pow(1 - i / length, 1.7);
+          channel[i] = (Math.random() * 2 - 1) * fadeIn * fadeOut;
+        }
+        const source = context.createBufferSource();
+        const filter = context.createBiquadFilter();
+        const gain = context.createGain();
+        source.buffer = buffer;
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(220, start);
+        filter.frequency.exponentialRampToValueAtTime(2600, start + 0.95);
+        filter.frequency.exponentialRampToValueAtTime(900, start + duration);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.linearRampToValueAtTime(0.085, start + 0.55);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+        source.connect(filter).connect(gain).connect(context.destination);
+        source.start(start);
+        source.stop(start + duration);
+      }
+
+      const finishDelay = 5.12 - elapsed;
+      if (finishDelay >= 0) {
+        const start = context.currentTime + finishDelay;
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(1318.5, start);
+        oscillator.frequency.exponentialRampToValueAtTime(1760, start + 0.24);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.075, start + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.85);
+        oscillator.connect(gain).connect(context.destination);
+        oscillator.start(start);
+        oscillator.stop(start + 0.9);
+      }
+    } catch {
+      stopIntroSound();
+    }
+  }
+
+  useEffect(() => () => {
+    if (audioContext.current) void audioContext.current.close();
+  }, []);
 
   const closeIntro = () => {
     try {
@@ -31,7 +143,10 @@ export default function LogoIntro() {
 
   useEffect(() => {
     setMounted(true);
-    if (!reducedMotion && !hasSeenIntro()) setVisible(true);
+    if (!reducedMotion && !hasSeenIntro()) {
+      introStartedAt.current = Date.now();
+      setVisible(true);
+    }
   }, [reducedMotion]);
 
   useEffect(() => {
@@ -227,6 +342,17 @@ export default function LogoIntro() {
               A smarter future begins here
             </motion.p>
           </div>
+
+          <button
+            type="button"
+            data-intro-control
+            onClick={toggleIntroSound}
+            aria-pressed={soundEnabled}
+            aria-label={soundEnabled ? 'Turn intro sound off' : 'Enable intro sound'}
+            className="absolute right-5 top-5 rounded-full border border-white/25 px-4 py-2 text-xs tracking-wide text-white/75 backdrop-blur transition hover:border-[#e2c783] hover:text-white sm:right-7 sm:top-7"
+          >
+            {soundEnabled ? 'Sound on · ♪' : 'Enable sound · ♪'}
+          </button>
 
           <button
             type="button"
