@@ -69,6 +69,13 @@ function validatePhone(value) {
   }
 }
 
+function validateEmail(value) {
+  const email = clean(value, 254);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    throw Object.assign(new Error('Enter a valid email address.'), { status: 400 });
+  }
+}
+
 function required(body, fields) {
   for (const field of fields) {
     if (!clean(body[field], 5000)) {
@@ -147,6 +154,7 @@ app.post('/', async (req, res) => {
     if (action === 'createLead') {
       required(body, ['name', 'phone', 'email']);
       validatePhone(body.phone);
+      validateEmail(body.email);
       const id = `lead_${randomUUID()}`;
       await pool.query(
         'INSERT INTO leads (id, name, phone, email, service, message) VALUES ($1,$2,$3,$4,$5,$6)',
@@ -158,6 +166,7 @@ app.post('/', async (req, res) => {
     if (action === 'createAppointment') {
       required(body, ['service', 'date', 'time', 'name', 'phone', 'email']);
       validatePhone(body.phone);
+      validateEmail(body.email);
       const id = `appt_${randomUUID()}`;
       await pool.query(
         'INSERT INTO appointments (id, service, date, time, name, phone, email, notes) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)',
