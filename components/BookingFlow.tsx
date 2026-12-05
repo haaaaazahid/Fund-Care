@@ -9,14 +9,14 @@ import { submitAppointment } from '@/lib/api';
 const SLOTS = ['10:00 AM', '11:00 AM', '12:00 PM', '2:00 PM', '3:00 PM', '4:30 PM'];
 
 function normalizePhone(value: string) {
-  return value.replace(/[\\s()-]/g, '');
+  return value.replace(/[\s()-]/g, '');
 }
 
 function isValidPhone(value: string) {
   const phone = normalizePhone(value);
-  if (/^[6-9]\\d{9}$/.test(phone)) return true;
-  if (/^\\+91[6-9]\\d{9}$/.test(phone)) return true;
-  return /^\\+[1-9]\\d{7,14}$/.test(phone);
+  if (/^[6-9]\d{9}$/.test(phone)) return true;
+  if (/^\+91[6-9]\d{9}$/.test(phone)) return true;
+  return /^\+[1-9]\d{7,14}$/.test(phone);
 }
 
 export default function BookingFlow() {
@@ -119,7 +119,7 @@ export default function BookingFlow() {
               </div>
               <div>
                 <label className="block text-[13.5px] text-muted mb-2">Phone</label>
-                <input type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value.replace(/[^0-9+()\\s-]/g, ''))} placeholder="9876543210 or +91 9876543210" aria-describedby="booking-phone-help" className="w-full p-3 border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]" />
+                <input type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value.replace(/[^0-9+()\s-]/g, ''))} placeholder="9876543210 or +91 9876543210" aria-describedby="booking-phone-help" className="w-full p-3 border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]" />
                 <p id="booking-phone-help" className="text-xs text-muted mt-1.5">Use a 10-digit Indian mobile number or include your country code. OTP verification is not enabled.</p>
               </div>
             </div>
