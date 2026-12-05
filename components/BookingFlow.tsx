@@ -27,6 +27,10 @@ function isValidPhone(value: string) {
   return /^\+[1-9]\d{7,14}$/.test(phone);
 }
 
+function isValidEmail(value: string) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+}
+
 export default function BookingFlow() {
   const [step, setStep] = useState(1);
   const [service, setService] = useState<string | null>(null);
@@ -45,6 +49,10 @@ export default function BookingFlow() {
     }
     if (!isValidPhone(phone)) {
       alert('Enter a valid 10-digit Indian mobile number or an international number with country code (for example, +91 9876543210).');
+      return;
+    }
+    if (!isValidEmail(email)) {
+      alert('Enter a valid email address.');
       return;
     }
     if (!service || !date || !slot) return;
@@ -123,7 +131,7 @@ export default function BookingFlow() {
             <div className="grid sm:grid-cols-2 gap-4.5 mb-4.5">
               <div>
                 <label className="block text-[13.5px] text-muted mb-2">Full name</label>
-                <input value={name} onChange={(e) => setName(e.target.value)} className="w-full p-3 border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]" />
+                <input autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className="w-full p-3 border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]" />
               </div>
               <div>
                 <label className="block text-[13.5px] text-muted mb-2">Phone</label>
@@ -133,7 +141,7 @@ export default function BookingFlow() {
             </div>
             <div className="mb-4.5">
               <label className="block text-[13.5px] text-muted mb-2">Email</label>
-              <input value={email} onChange={(e) => setEmail(e.target.value)} className="w-full p-3 border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]" />
+              <input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full p-3 border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]" />
             </div>
             <div className="mb-4.5">
               <label className="block text-[13.5px] text-muted mb-2">Anything specific you'd like to discuss? (optional)</label>
