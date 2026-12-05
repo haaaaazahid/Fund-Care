@@ -109,8 +109,9 @@ export default function LogoIntro() {
       }
 
       const finishDelay = 5.12 - elapsed;
-      if (finishDelay >= 0) {
-        const start = context.currentTime + finishDelay;
+      const finishAt = finishDelay >= 0 ? context.currentTime + finishDelay : context.currentTime;
+      {
+        const start = finishAt;
         const oscillator = context.createOscillator();
         const gain = context.createGain();
         oscillator.type = 'sine';
