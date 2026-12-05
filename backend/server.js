@@ -47,6 +47,21 @@ const loginLimiter = rateLimit({
   message: { ok: false, error: 'Too many login attempts. Try again in 15 minutes.' },
 });
 
+const submissionLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 12,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { ok: false, error: 'Too many submissions. Please try again later.' },
+});
+
+const ALLOWED_SERVICES = [
+  'Investment Planning', 'Mutual Fund Planning', 'Retirement Planning',
+  'Insurance Planning', 'Tax Planning', 'Estate Planning',
+  'Wealth Management', 'Goal Planning',
+];
+const ALLOWED_TIMES = ['10:00 AM', '11:00 AM', '12:00 PM', '2:00 PM', '3:00 PM', '4:30 PM'];
+
 function parseBody(req) {
   if (req.body && typeof req.body === 'object') return req.body;
   if (typeof req.body === 'string') {
@@ -71,6 +86,56 @@ function validateEmail(value) {
   const email = clean(value, 254);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     throw Object.assign(new Error('Enter a valid email address.'), { status: 400 });
+  }
+}
+
+function validateAppointment(body) {
+  if (!ALLOWED_SERVICES.includes(clean(body.service, 160))) {
+    throw Object.assign(new Error('Choose a valid Fund Care service.'), { status: 400 });
+  }
+  const date = clean(body.date, 20);
+  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) {
+    throw Object.assign(new Error('Choose a valid appointment date.'), { status: 400 });
+  }
+  const parsed = new Date(date + 'T00:00:00.000Z');
+  if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) {
+    throw Object.assign(new Error('Choose a valid appointment date.'), { status: 400 });
+  }
+  const todayInIndia = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+  if (date < todayInIndia) {
+    throw Object.assign(new Error('Appointment date cannot be in the past.'), { status: 400 });
+  }
+  if (!ALLOWED_TIMES.includes(clean(body.time, 40))) {
+    throw Object.assign(new Error('Choose a valid appointment time.'), { status: 400 });
+  }
+}
+
+async function notifyAdmin(subject, details) {
+  const apiKey = process.env.RESEND_API_KEY;
+  const recipient = process.env.ADMIN_NOTIFICATION_EMAIL;
+  const sender = process.env.NOTIFICATION_FROM_EMAIL;
+  if (!apiKey || !recipient || !sender) return;
+
+  try {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + apiKey,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: sender,
+        to: [recipient],
+        subject,
+        text: details,
+      }),
+      signal: AbortSignal.timeout(7000),
+    });
+    if (!response.ok) {
+      console.error('Admin notification provider returned status', response.status);
+    }
+  } catch (error) {
+    console.error('Admin notification could not be delivered:', error.message);
   }
 }
 
@@ -100,6 +165,9 @@ async function initializeDatabase() {
   }
   if (!process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD.length < 12) {
     throw new Error('ADMIN_PASSWORD must be set and contain at least 12 characters.');
+  }
+  if (process.env.NODE_ENV === 'production' && allowedOrigins.length === 0) {
+    throw new Error('ALLOWED_ORIGINS must contain the production website origin.');
   }
 
   await pool.query(`
@@ -143,7 +211,17 @@ app.get('/health', async (req, res) => {
 
 // Keep the existing frontend action contract so the deployed website can use
 // this backend by setting NEXT_PUBLIC_API_URL to the Render service URL.
-app.post('/', async (req, res) => {
+app.post('/', (req, res, next) => {
+  let action;
+  try {
+    action = clean(parseBody(req).action, 80);
+  } catch (error) {
+    return res.status(error.status || 400).json({ ok: false, error: error.message });
+  }
+  if (action === 'adminLogin') return loginLimiter(req, res, next);
+  if (action === 'createLead' || action === 'createAppointment') return submissionLimiter(req, res, next);
+  return next();
+}, async (req, res) => {
   try {
     const body = parseBody(req);
     req.body = body;
@@ -156,8 +234,18 @@ app.post('/', async (req, res) => {
       const id = `lead_${randomUUID()}`;
       await pool.query(
         'INSERT INTO leads (id, name, phone, email, service, message) VALUES ($1,$2,$3,$4,$5,$6)',
-        [id, clean(body.name, 160), clean(body.phone, 40), clean(body.email, 254), clean(body.service, 160), clean(body.message)]
+        [id, clean(body.name, 160), clean(body.phone, 10), clean(body.email, 254), clean(body.service, 160), clean(body.message)]
       );
+      await notifyAdmin('New Fund Care enquiry', [
+        'A new enquiry was submitted on the Fund Care website.',
+        '',
+        'Name: ' + clean(body.name, 160),
+        'Phone: ' + clean(body.phone, 10),
+        'Email: ' + clean(body.email, 254),
+        'Service: ' + clean(body.service, 160),
+        'Message: ' + clean(body.message),
+        'Reference: ' + id,
+      ].join('\\n'));
       return res.status(201).json({ ok: true, id });
     }
 
@@ -165,11 +253,24 @@ app.post('/', async (req, res) => {
       required(body, ['service', 'date', 'time', 'name', 'phone', 'email']);
       validatePhone(body.phone);
       validateEmail(body.email);
+      validateAppointment(body);
       const id = `appt_${randomUUID()}`;
       await pool.query(
         'INSERT INTO appointments (id, service, date, time, name, phone, email, notes) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)',
-        [id, clean(body.service, 160), clean(body.date, 20), clean(body.time, 40), clean(body.name, 160), clean(body.phone, 40), clean(body.email, 254), clean(body.notes)]
+        [id, clean(body.service, 160), clean(body.date, 20), clean(body.time, 40), clean(body.name, 160), clean(body.phone, 10), clean(body.email, 254), clean(body.notes)]
       );
+      await notifyAdmin('New Fund Care appointment request', [
+        'A new consultation request was submitted on the Fund Care website.',
+        '',
+        'Name: ' + clean(body.name, 160),
+        'Phone: ' + clean(body.phone, 10),
+        'Email: ' + clean(body.email, 254),
+        'Service: ' + clean(body.service, 160),
+        'Preferred date: ' + clean(body.date, 20),
+        'Preferred time: ' + clean(body.time, 40),
+        'Notes: ' + clean(body.notes),
+        'Reference: ' + id,
+      ].join('\\n'));
       return res.status(201).json({ ok: true, id });
     }
 
