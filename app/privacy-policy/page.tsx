@@ -1,16 +1,44 @@
 import ContentPage from '@/components/ContentPage';
+
 export const metadata = { title: 'Privacy Policy' };
+
 export default function PrivacyPolicy() {
- return <ContentPage eyebrow="Website information" title="Privacy policy." intro="This draft describes the intended approach to information submitted through the Fund Care website. It must be reviewed and completed by the business before publication.">
-  <div className="prose-fc">
-   <h2>1. Information we may collect</h2><p>When you use an enquiry or appointment form, the website may collect information such as your name, contact details, selected service, preferred appointment details and the message you choose to submit.</p>
-   <h2>2. How information may be used</h2><p>Information may be used to respond to enquiries, process appointment requests, communicate about requested services, maintain internal records and protect the website against misuse.</p>
-   <h2>3. Sharing and service providers</h2><p>Information may be processed by service providers used to operate the website and its enquiry or appointment workflows. The business must identify the actual providers, their roles, data locations and any transfers before this policy is finalized.</p>
-   <h2>4. Retention and security</h2><p>The business should define a retention period and implement appropriate access controls, backups and security measures. Do not submit account passwords, bank credentials, identity documents or sensitive financial records through general website forms.</p>
-   <h2>5. Your choices and requests</h2><p>Provide a verified contact method for requests to access, correct or delete information, subject to applicable legal obligations and record-retention requirements.</p>
-   <h2>6. Cookies and analytics</h2><p>List the analytics, cookies, tracking technologies and third-party embeds actually used by the deployed website. This section must be updated to match the production configuration.</p>
-   <h2>7. Contact</h2><p>Insert the correct legal business name and verified privacy contact details before launch.</p>
-   <p className="mt-8 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 text-sm"><strong>Publication requirement:</strong> This is a content draft, not legal advice. Complete it with the actual business identity, systems, retention rules, contact details and applicable Indian data-protection requirements, then obtain legal review.</p>
-  </div>
- </ContentPage>;
+  return (
+    <ContentPage
+      eyebrow="Website information"
+      title="Privacy policy."
+      intro="This notice explains the personal information handled when you submit an enquiry or appointment request through the Fund Care website. The business must complete the identified contact and retention details before launch."
+    >
+      <div className="prose-fc">
+        <h2>1. Information collected</h2>
+        <p>When you submit a form, the website collects the details you provide: name, Indian mobile number, email address, selected service, enquiry message and, for appointment requests, preferred date, time and optional notes. The website records the date and time at which you accepted this notice.</p>
+
+        <h2>2. Why the information is used</h2>
+        <p>These details are used to respond to your enquiry, review and follow up on your appointment request, communicate about the service you selected, maintain an internal enquiry record and protect the service against misuse. Submitting a request does not itself confirm an appointment or create a financial-advisory relationship.</p>
+
+        <h2>3. Storage and service providers</h2>
+        <p>Website pages are hosted through Vercel. Form submissions are processed by the Fund Care API hosted through Render and stored in its PostgreSQL database. Access to enquiry and appointment records is restricted through the password-protected admin dashboard. If the business enables email alerts, the Resend email service may receive the relevant submission details to deliver an alert to the designated business inbox.</p>
+
+        <h2>4. Information you should not submit</h2>
+        <p>Do not send passwords, bank login details, card numbers, UPI PINs, OTPs, identity documents or detailed account statements through the general enquiry or appointment forms. The forms are not designed to collect or securely exchange those materials.</p>
+
+        <h2>5. Retention and deletion</h2>
+        <p>Enquiry and appointment records are stored in the Fund Care database. The business must set and publish a specific retention period and a process for handling deletion requests before launch. Until that policy is approved, do not assume that submitting a request will cause the record to be automatically deleted after a fixed period.</p>
+
+        <h2>6. Security and access</h2>
+        <p>The admin dashboard uses password-based authentication and time-limited sessions. No online system can guarantee absolute security. The business is responsible for protecting its admin password, limiting access to authorized personnel, reviewing access when staff change and maintaining appropriate backup and incident-response procedures.</p>
+
+        <h2>7. Cookies and analytics</h2>
+        <p>The website uses browser session storage to remember whether the animated introduction has already been shown during the current session and to keep an admin session token while the admin tab session remains active. Update this section if analytics, advertising pixels, additional cookies or third-party embeds are introduced.</p>
+
+        <h2>8. Your requests and business contact</h2>
+        <p>For access, correction, deletion or privacy questions, contact the business using its verified privacy contact details. The legal business name, postal address, privacy contact email, grievance contact (where applicable) and effective date must be added here before publication.</p>
+
+        <h2>9. Updates to this notice</h2>
+        <p>The business should review this notice whenever its services, data collection, service providers, retention practices or applicable legal obligations change. The published version should show its effective date.</p>
+
+        <p className="mt-8 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 text-sm"><strong>Launch requirement:</strong> This is a technical draft based on the current website workflow, not legal advice or a certification of compliance. The business must confirm the actual data controller, purposes, lawful basis, retention period, contact/grievance process and applicable Indian privacy requirements with qualified counsel before accepting public submissions.</p>
+      </div>
+    </ContentPage>
+  );
 }
