@@ -90,8 +90,21 @@ export default function LogoIntro() {
 
           <div className="relative flex w-full max-w-[680px] flex-col items-center justify-center">
             <div className="relative aspect-square w-[min(82vw,62svh,560px)] max-w-full">
-              {/* Warm circular ground keeps the original navy artwork legible. */}
-              <div className="absolute inset-[5%] rounded-full bg-[#f7efd9] shadow-[0_0_100px_rgba(214,173,56,.2)]" />
+              {/* Fine animated rings frame the mark without placing a solid disc behind it. */}
+              <motion.div
+                className="pointer-events-none absolute inset-[4%] rounded-full border border-[#e2c783]/35"
+                initial={{ opacity: 0, scale: 0.82 }}
+                animate={{ opacity: [0, 0.65, 0.35], scale: [0.82, 1, 1.04] }}
+                transition={{ delay: 0.15, duration: 5.8, ease: [0.22, 1, 0.36, 1] }}
+                aria-hidden="true"
+              />
+              <motion.div
+                className="pointer-events-none absolute inset-[9%] rounded-full border border-[#e2c783]/15"
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: [0, 0.4, 0.18], scale: [0.9, 1.02, 1.06] }}
+                transition={{ delay: 0.55, duration: 5.4, ease: [0.22, 1, 0.36, 1] }}
+                aria-hidden="true"
+              />
 
               {/* Coins orbit first, then disappear as the real mark assembles. */}
               <motion.div
