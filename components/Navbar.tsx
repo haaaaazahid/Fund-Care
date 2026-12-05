@@ -64,7 +64,7 @@ export default function Navbar() {
               </AnimatePresence>
             </li>
             <li><Link href="/calculators" className="nav-link text-sm">Calculators</Link></li>
-            <li><Link href="/about#experience" className="nav-link text-sm">Experience</Link></li>
+            <li><Link href="/experience" className="nav-link text-sm">Experience</Link></li>
             <li><Link href="/insights" className="nav-link text-sm">Insights</Link></li>
             <li><Link href="/about" className="nav-link text-sm">About</Link></li>
             <li><Link href="/contact" className="nav-link text-sm">Contact</Link></li>
@@ -121,7 +121,7 @@ export default function Navbar() {
                 ))}
               </div>
               <Link href="/calculators" className="mobile-link" onClick={() => setMobileOpen(false)}>Calculators</Link>
-              <Link href="/about#experience" className="mobile-link" onClick={() => setMobileOpen(false)}>Experience</Link>
+              <Link href="/experience" className="mobile-link" onClick={() => setMobileOpen(false)}>Experience</Link>
               <Link href="/insights" className="mobile-link" onClick={() => setMobileOpen(false)}>Insights</Link>
               <Link href="/about" className="mobile-link" onClick={() => setMobileOpen(false)}>About</Link>
               <Link href="/contact" className="mobile-link" onClick={() => setMobileOpen(false)}>Contact</Link>
