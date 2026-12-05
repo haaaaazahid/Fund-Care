@@ -6,6 +6,7 @@ export type LeadPayload = {
   email: string;
   service?: string;
   message?: string;
+  consent: boolean;
 };
 
 export type AppointmentPayload = {
@@ -16,6 +17,7 @@ export type AppointmentPayload = {
   phone: string;
   email: string;
   notes?: string;
+  consent: boolean;
 };
 
 async function request<T>(action: string, payload: Record<string, unknown> = {}): Promise<T> {
