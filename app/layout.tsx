@@ -3,6 +3,7 @@ import './globals.css';
 import { ThemeProvider } from '@/lib/theme-provider';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import WhatsAppFloater from '@/components/WhatsAppFloater';
 
 export const metadata: Metadata = {
   title: { default: 'Fund Care | Thoughtful Financial Planning', template: '%s | Fund Care' },
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Navbar />
           <main id="main">{children}</main>
           <Footer />
+          <WhatsAppFloater />
         </ThemeProvider>
       </body>
     </html>
