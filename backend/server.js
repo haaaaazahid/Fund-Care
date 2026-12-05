@@ -61,11 +61,9 @@ function clean(value, max = 5000) {
 }
 
 function validatePhone(value) {
-  const phone = clean(value, 40).replace(/[\s()-]/g, '');
-  const indian = /^[6-9]\d{9}$/.test(phone) || /^\+91[6-9]\d{9}$/.test(phone);
-  const international = /^\+[1-9]\d{7,14}$/.test(phone);
-  if (!indian && !international) {
-    throw Object.assign(new Error('Enter a valid 10-digit Indian mobile number or an international number with country code.'), { status: 400 });
+  const phone = clean(value, 10);
+  if (!/^[6-9]\d{9}$/.test(phone)) {
+    throw Object.assign(new Error('Enter a valid 10-digit Indian mobile number.'), { status: 400 });
   }
 }
 
