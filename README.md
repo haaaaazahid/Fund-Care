@@ -44,7 +44,7 @@ The frontend and API share the same action-based POST contract:
 - `adminList`
 - `adminUpdateStatus`
 
-The API stores enquiries and appointments in PostgreSQL. Admin sessions use signed JWTs and expire after six hours.
+The API stores enquiries and appointments in PostgreSQL. Admin sessions use signed JWTs and expire after six hours. Indian mobile numbers must contain exactly 10 digits and begin with 6–9.
 
 ## Local development
 
@@ -62,5 +62,3 @@ npm run dev
 ```
 
 Copy `backend/.env.example` to `backend/.env` and fill in local database credentials and secrets before starting the API.
-
-The older `apps-script/` directory is retained as a legacy reference; it is not the active production backend.
