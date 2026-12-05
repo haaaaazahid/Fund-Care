@@ -141,8 +141,8 @@ export default function LogoIntro() {
              which always centers on the true render width, regardless of
              container/transform quirks upstream. Sizes trimmed down a
              notch (was 66vw/61vw/55vw rings, 31vw logo). */}
-          <div className="relative flex min-h-[100svh] w-full max-w-[820px] flex-col items-center justify-center px-2 py-16 sm:px-4 sm:py-12">
-            <div className="relative flex h-[min(78vw,54svh,460px)] w-[min(78vw,54svh,460px)] shrink-0 items-center justify-center">
+          <div className="relative flex min-h-[100svh] w-full max-w-[820px] flex-col items-center justify-center px-2 py-8 sm:px-4 sm:py-10">
+            <div className="relative flex h-[min(78vw,46svh,460px)] w-[min(78vw,54svh,460px)] shrink-0 items-center justify-center">
               {/* Perfect orbital system — CSS positioning avoids SVG hydration drift. */}
               <motion.div
                 className="absolute inset-0 rounded-full border border-white/[0.06]"
