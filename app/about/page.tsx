@@ -1,45 +1,18 @@
-import { Reveal } from '@/components/HomeSections';
-
-export const metadata = { title: 'About — Fund Care' };
-
-const points = [
-  ['Transparent process', 'Every recommendation is tied to a documented goal, with the reasoning shown, not just the product.'],
-  ['Goal-based planning', 'Plans are built around your goals and timeline — not a single product being sold.'],
-  ['Regular reviews', 'Markets and life circumstances change; plans are meant to be revisited, not filed away.'],
-  ['Clear disclaimers', 'Illustrative figures are always labelled as such. Past performance is never presented as a guarantee.'],
-  ['Privacy & security', 'Personal and financial information is handled under standard data-protection practice.'],
-  ['Regulatory information', 'Certifications, registrations, and AUM figures are intentionally left blank on this template until verified information is supplied.'],
+import ContentPage from '@/components/ContentPage';
+import Link from 'next/link';
+export const metadata = { title: 'About Fund Care' };
+const principles = [
+ ['Start with the person', 'A useful planning conversation begins with the individual, family, goals and responsibilities involved.'],
+ ['Make the assumptions visible', 'Financial projections depend on assumptions. Those assumptions should be explained rather than hidden behind a single number.'],
+ ['Understand the trade-offs', 'Every financial decision involves trade-offs around risk, time, liquidity, cost and flexibility.'],
+ ['Review as life changes', 'A plan may need to change when income, responsibilities, priorities or circumstances change.'],
 ];
-
 export default function AboutPage() {
-  return (
-    <>
-      <section className="pt-16 pb-10 border-b border-[var(--line)]">
-        <div className="wrap">
-          <div className="section-kicker">About</div>
-          <h1 className="text-[clamp(30px,4vw,44px)] text-navy dark:text-ink font-serif">A calmer way to plan money.</h1>
-          <p className="text-muted max-w-[560px] mt-3.5">
-            Fund Care exists to bring structure to financial decisions that are usually made in a hurry — replacing guesswork with a documented, goal-based plan.
-          </p>
-        </div>
-      </section>
-      <section id="experience" className="py-16">
-        <div className="wrap">
-          <Reveal className="max-w-[600px] mb-14">
-            <div className="section-kicker">How we work</div>
-            <h2 className="text-[clamp(28px,3.4vw,38px)] text-navy dark:text-ink font-serif">Transparent, goal-based, and reviewed regularly.</h2>
-            <p className="text-muted mt-3.5">No claim on this page is a substitute for reading the actual disclosures a client agreement would include.</p>
-          </Reveal>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[var(--line)]">
-            {points.map(([title, desc]) => (
-              <div key={title} className="bg-[var(--bg)] p-8">
-                <h3 className="text-navy dark:text-ink text-lg mb-2.5 font-serif">{title}</h3>
-                <p className="text-muted text-sm">{desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
-  );
+ return <ContentPage eyebrow="About Fund Care" title="A calmer way to think about money." intro="Fund Care is presented as a financial planning platform focused on bringing structure and clarity to important money decisions. The business story, team and credentials should be completed with verified information before launch.">
+  <div className="grid gap-12 md:grid-cols-[.8fr_1.2fr]">
+   <div><div className="section-kicker">Our philosophy</div><h2 className="font-serif text-3xl leading-tight text-[var(--ink)]">Clarity before complexity.</h2><p className="mt-4 text-sm leading-7 text-muted">A strong financial plan should be understandable to the person expected to follow it. It should connect decisions to goals and make uncertainty visible.</p><Link href="/services" className="mt-6 inline-flex text-sm font-semibold text-[#a27e42]">Explore services ↗</Link></div>
+   <div className="divide-y divide-[var(--line)] border-y border-[var(--line)]">{principles.map(([title,desc],i)=><div key={title} className="grid grid-cols-[40px_1fr] gap-4 py-6"><span className="font-serif text-sm text-[#a27e42]">0{i+1}</span><div><h3 className="font-serif text-xl text-[var(--ink)]">{title}</h3><p className="mt-2 text-sm leading-7 text-muted">{desc}</p></div></div>)}</div>
+  </div>
+  <div className="mt-16 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-7 md:p-9"><div className="section-kicker">Business information to complete</div><h2 className="font-serif text-2xl text-[var(--ink)]">Make the people and credentials behind Fund Care visible.</h2><p className="mt-3 text-sm leading-7 text-muted">Add the legal business name, founder and team biographies, professional qualifications, applicable registrations, service scope, operating location and actual experience. Do not publish unverified client counts, assets under management or regulatory claims.</p></div>
+ </ContentPage>;
 }

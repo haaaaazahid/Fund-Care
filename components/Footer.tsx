@@ -4,52 +4,46 @@ import { services } from '@/lib/services';
 export default function Footer() {
   return (
     <>
-      <div className="wrap">
-        <div className="bg-navy dark:bg-[var(--surface)] dark:border dark:border-[var(--line)] text-white rounded-sm p-10 md:p-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-          <h3 className="font-serif text-2xl md:text-[28px] max-w-md leading-snug">
-            Want a plan built around your own numbers?
-          </h3>
-          <Link href="/book-appointment" className="btn-gold">Book Appointment</Link>
+      <div className="wrap relative z-10">
+        <div className="flex flex-col items-start justify-between gap-7 rounded-[24px] bg-[#102b49] p-8 text-white shadow-2xl md:flex-row md:items-center md:p-12">
+          <div>
+            <div className="mb-3 text-[10px] font-semibold uppercase tracking-[.24em] text-[#d9bb78]">Your next chapter</div>
+            <h2 className="max-w-[580px] font-serif text-3xl leading-tight md:text-4xl">Make room for a more considered financial future.</h2>
+          </div>
+          <Link href="/book-appointment" className="btn-gold shrink-0">Arrange a consultation ↗</Link>
         </div>
       </div>
-
-      <footer className="bg-navy dark:bg-[var(--surface)] dark:border-t dark:border-[var(--line)] text-white/70 pt-16 pb-8 mt-16">
+      <footer className="mt-20 border-t border-[var(--line)] bg-[#07182c] pt-16 text-white/65">
         <div className="wrap">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
-            <div className="col-span-2 md:col-span-1">
-              <div className="font-serif text-xl text-white mb-3.5">Fund Care</div>
-              <p className="text-sm max-w-[220px] mb-2">Invest today for better tomorrow.</p>
-              <p className="text-[11px] text-white/35 italic">Address, phone, and email pending — add in Admin → Site Settings.</p>
+          <div className="grid gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+            <div>
+              <Link href="/" className="font-serif text-2xl text-white">Fund Care<span className="text-[#d9bb78]">.</span></Link>
+              <p className="mt-4 max-w-[280px] text-sm leading-6 text-white/50">Thoughtful conversations about financial planning, protection and long-term goals.</p>
+              <p className="mt-5 max-w-[280px] text-xs leading-5 text-white/35">Please verify all business and regulatory details before relying on this website for financial services.</p>
             </div>
             <div>
-              <h5 className="text-white text-[13.5px] mb-4">Services</h5>
-              {services.slice(0, 4).map((s) => (
-                <Link key={s.slug} href={`/services#${s.slug}`} className="block text-[13.5px] mb-2.5 hover:text-gold">{s.name}</Link>
-              ))}
+              <h3 className="mb-5 text-xs font-semibold uppercase tracking-[.18em] text-[#d9bb78]">Explore</h3>
+              <Link href="/services" className="footer-link">Services</Link>
+              <Link href="/calculators" className="footer-link">Calculators</Link>
+              <Link href="/insights" className="footer-link">Insights</Link>
+              <Link href="/faq" className="footer-link">FAQs</Link>
             </div>
             <div>
-              <h5 className="text-white text-[13.5px] mb-4">Calculators</h5>
-              <Link href="/calculators#sip" className="block text-[13.5px] mb-2.5 hover:text-gold">SIP Calculator</Link>
-              <Link href="/calculators#emi" className="block text-[13.5px] mb-2.5 hover:text-gold">EMI Calculator</Link>
-              <Link href="/calculators#retirement" className="block text-[13.5px] mb-2.5 hover:text-gold">Retirement Calculator</Link>
+              <h3 className="mb-5 text-xs font-semibold uppercase tracking-[.18em] text-[#d9bb78]">Company</h3>
+              <Link href="/about" className="footer-link">About Fund Care</Link>
+              <Link href="/contact" className="footer-link">Contact</Link>
+              <Link href="/book-appointment" className="footer-link">Book a consultation</Link>
             </div>
             <div>
-              <h5 className="text-white text-[13.5px] mb-4">Company</h5>
-              <Link href="/about" className="block text-[13.5px] mb-2.5 hover:text-gold">About</Link>
-              <Link href="/about#experience" className="block text-[13.5px] mb-2.5 hover:text-gold">Experience</Link>
-              <Link href="/insights" className="block text-[13.5px] mb-2.5 hover:text-gold">Insights</Link>
-              <Link href="/contact" className="block text-[13.5px] mb-2.5 hover:text-gold">Contact</Link>
-            </div>
-            <div>
-              <h5 className="text-white text-[13.5px] mb-4">Legal</h5>
-              <Link href="#" className="block text-[13.5px] mb-2.5 hover:text-gold">Privacy Policy</Link>
-              <Link href="#" className="block text-[13.5px] mb-2.5 hover:text-gold">Terms &amp; Conditions</Link>
-              <Link href="#" className="block text-[13.5px] mb-2.5 hover:text-gold">Disclaimer</Link>
+              <h3 className="mb-5 text-xs font-semibold uppercase tracking-[.18em] text-[#d9bb78]">Information</h3>
+              <Link href="/privacy-policy" className="footer-link">Privacy policy</Link>
+              <Link href="/terms" className="footer-link">Terms of use</Link>
+              <Link href="/disclaimer" className="footer-link">Disclaimer</Link>
             </div>
           </div>
-          <div className="border-t border-white/10 pt-6 flex flex-wrap justify-between gap-3 text-xs">
-            <span>© 2026 Fund Care. All rights reserved.</span>
-            <span className="text-white/35 italic">Illustrative calculation results shown on this site are demo data only.</span>
+          <div className="flex flex-col justify-between gap-3 border-t border-white/10 py-6 text-[11px] text-white/35 md:flex-row">
+            <span>© {new Date().getFullYear()} Fund Care. All rights reserved.</span>
+            <span>All calculator outputs are hypothetical illustrations, not investment advice.</span>
           </div>
         </div>
       </footer>

@@ -1,40 +1,15 @@
 import Link from 'next/link';
 import ContactForm from '@/components/ContactForm';
-
-export const metadata = { title: 'Contact — Fund Care' };
-
+import ContentPage from '@/components/ContentPage';
+export const metadata = { title: 'Contact' };
 export default function ContactPage() {
-  return (
-    <>
-      <section className="pt-16 pb-10 border-b border-[var(--line)]">
-        <div className="wrap">
-          <div className="section-kicker">Contact</div>
-          <h1 className="text-[clamp(30px,4vw,44px)] text-navy dark:text-ink font-serif">Get in touch.</h1>
-          <p className="text-muted max-w-[560px] mt-3.5">
-            Send an enquiry and it's logged as a lead you can follow up on. Business contact details below are placeholders — set them in Admin → Site Settings.
-          </p>
-        </div>
-      </section>
-      <section className="py-16">
-        <div className="wrap grid lg:grid-cols-2 gap-12">
-          <ContactForm />
-          <div className="space-y-4">
-            <div className="card p-7">
-              <h3 className="mb-2 text-navy dark:text-ink font-serif">Office</h3>
-              <p className="text-muted text-sm">Address pending — add via Admin → Site Settings.</p>
-            </div>
-            <div className="card p-7">
-              <h3 className="mb-2 text-navy dark:text-ink font-serif">Phone &amp; email</h3>
-              <p className="text-muted text-sm">Pending — add via Admin → Site Settings.</p>
-            </div>
-            <div className="card p-7">
-              <h3 className="mb-2 text-navy dark:text-ink font-serif">Prefer a scheduled call?</h3>
-              <p className="text-muted text-sm mb-3.5">Book a fixed time instead of waiting for a reply.</p>
-              <Link href="/book-appointment" className="btn-outline">Book Appointment</Link>
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
-  );
+ return <ContentPage eyebrow="Contact Fund Care" title="Start with a conversation." intro="Tell us what you are planning for, what questions you have or which service you would like to understand. Use the form to send an enquiry.">
+  <div className="grid gap-8 lg:grid-cols-[1.1fr_.9fr]">
+   <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 md:p-8"><ContactForm /></div>
+   <div className="space-y-4">
+    <div className="rounded-2xl bg-[#102b49] p-7 text-white"><div className="text-[10px] uppercase tracking-[.2em] text-[#d9bb78]">Prefer a scheduled conversation?</div><h2 className="mt-4 font-serif text-2xl">Choose a time to connect.</h2><p className="mt-3 text-sm leading-6 text-white/55">Submit an appointment request and the team can follow up on availability.</p><Link href="/book-appointment" className="btn-gold mt-6">Request an appointment ↗</Link></div>
+    <div className="rounded-2xl border border-[var(--line)] p-7"><h2 className="font-serif text-xl text-[var(--ink)]">Business contact details</h2><p className="mt-3 text-sm leading-7 text-muted">The business phone number, email, office address and operating hours have not been supplied in the project files. Add verified details before publishing them here.</p></div>
+   </div>
+  </div>
+ </ContentPage>;
 }

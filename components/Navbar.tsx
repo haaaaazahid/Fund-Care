@@ -15,9 +15,9 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-[100] backdrop-blur-md border-b border-[var(--line)]" style={{ background: 'color-mix(in srgb, var(--bg) 88%, transparent)' }}>
-        <nav className="wrap flex items-center justify-between py-4 relative">
-          <Link href="/" className="flex items-center gap-2.5 font-serif text-xl font-semibold text-navy dark:text-ink">
+      <header className="sticky top-0 z-[100] border-b backdrop-blur-xl border-[var(--line)]" style={{ background: 'color-mix(in srgb, var(--bg) 92%, transparent)' }}>
+        <nav className="wrap flex items-center justify-between py-3.5 relative">
+          <Link href="/" className="flex items-center gap-2.5 font-serif text-[22px] font-semibold tracking-tight text-navy dark:text-ink">
             <Image src="/logo.svg" alt="Fund Care" width={38} height={38} />
             Fund Care
           </Link>
@@ -79,7 +79,7 @@ export default function Navbar() {
               {theme === 'dark' ? '☀' : '◐'}
             </button>
             <Link href="/book-appointment" className="hidden md:inline-flex btn-gold">
-              Book Appointment
+              Book a consultation
             </Link>
             <button className="md:hidden text-2xl" aria-label="Open menu" onClick={() => setMobileOpen(true)}>☰</button>
           </div>
@@ -126,7 +126,7 @@ export default function Navbar() {
               <Link href="/about" className="mobile-link" onClick={() => setMobileOpen(false)}>About</Link>
               <Link href="/contact" className="mobile-link" onClick={() => setMobileOpen(false)}>Contact</Link>
               <Link href="/book-appointment" className="btn-gold w-full justify-center mt-5" onClick={() => setMobileOpen(false)}>
-                Book Appointment
+                Book a consultation
               </Link>
             </div>
           </motion.div>

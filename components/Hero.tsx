@@ -1,133 +1,95 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { motion } from 'framer-motion';
+import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 
-const lines = [['Plan', 'today.'], ['Build', 'tomorrow.'], ['Protect', 'what', 'matters.']];
-const marqueeItems = ['Investment Planning', 'Insurance Planning', 'Retirement Planning', 'Tax Planning', 'Wealth Management', 'Estate Planning', 'Goal Planning', 'Mutual Fund Planning'];
+const services = ["Investment planning", "Mutual funds", "Retirement", "Insurance", "Tax planning", "Goal planning"];
 
 export default function Hero() {
-  let wordIndex = 0;
+  const reduce = useReducedMotion();
+  const rise = (delay: number) => reduce ? {} : {
+    initial: { opacity: 0, y: 22 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: .7, delay, ease: [0.22, 1, 0.36, 1] as const },
+  };
   return (
-    <section className="pt-20 pb-24 relative overflow-hidden">
-      <FloatingParticles />
-      <div className="wrap grid md:grid-cols-[1.05fr_0.95fr] gap-16 items-center relative">
-        <div>
-          <motion.div
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.2, duration: 0.6 }}
-            className="text-gold-dark dark:text-gold font-serif italic text-sm mb-5"
-          >
-            Invest today for better tomorrow.
+    <section className="relative isolate overflow-hidden bg-[#081b33] text-white">
+      <div className="hero-grid pointer-events-none absolute inset-0" />
+      <div className="hero-orb pointer-events-none absolute -right-40 -top-40 h-[680px] w-[680px] rounded-full" />
+      <div className="wrap relative grid min-h-[690px] items-center gap-14 py-20 lg:grid-cols-[1.05fr_.95fr] lg:py-24">
+        <div className="relative z-10">
+          <motion.div {...rise(.05)} className="mb-7 inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/[.04] px-4 py-2 text-[10px] font-semibold uppercase tracking-[.22em] text-[#e4cb91]">
+            <span className="eyebrow-dot" /> Financial clarity for every chapter
           </motion.div>
-
-          <h1 className="text-[clamp(36px,5vw,56px)] leading-[1.08] text-navy dark:text-ink mb-6 font-serif">
-            {lines.map((line, li) => (
-              <span key={li} className="block overflow-hidden">
-                {line.map((word, wi) => {
-                  const delay = 3.4 + wordIndex * 0.07;
-                  wordIndex++;
-                  return (
-                    <motion.span
-                      key={wi}
-                      className="inline-block mr-3"
-                      initial={{ opacity: 0, y: '100%', rotate: 2 }}
-                      animate={{ opacity: 1, y: 0, rotate: 0 }}
-                      transition={{ duration: 0.7, delay, ease: [0.2, 0.8, 0.2, 1] }}
-                    >
-                      {word}
-                    </motion.span>
-                  );
-                })}
-              </span>
-            ))}
-          </h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 4.0, duration: 0.6 }}
-            className="text-lg text-muted max-w-[480px] mb-9"
-          >
-            Fund Care brings structure and clarity to your financial life — investment planning, protection, and long-term wealth strategy, guided by people who think in decades, not quarters.
+          <motion.h1 {...rise(.16)} className="max-w-[760px] font-serif text-[clamp(3.3rem,7vw,6.7rem)] leading-[.98] tracking-[-.055em]">
+            Your future deserves <em className="font-normal text-[#d9bb78]">a plan.</em>
+          </motion.h1>
+          <motion.p {...rise(.28)} className="mt-8 max-w-[550px] text-base leading-8 text-white/65 md:text-lg">
+            Bring your goals, priorities and questions into focus. Explore a more considered approach to investing, protection and long-term financial planning.
           </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 4.15, duration: 0.6 }}
-            className="flex gap-4 flex-wrap mb-11"
-          >
-            <Link href="/book-appointment" className="btn-gold">Book Appointment</Link>
-            <Link href="/calculators" className="btn-outline">Explore Financial Tools</Link>
+          <motion.div {...rise(.4)} className="mt-9 flex flex-wrap gap-3">
+            <Link href="/book-appointment" className="btn-gold">Arrange a consultation <span aria-hidden>↗</span></Link>
+            <Link href="/services" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:border-[#d9bb78] hover:bg-white/[.06]">Explore our services</Link>
           </motion.div>
-
-          <div className="flex gap-7 flex-wrap text-[13.5px] text-muted border-t border-[var(--line)] pt-5">
-            <span className="flex items-center gap-2"><i className="w-[5px] h-[5px] bg-gold rounded-full inline-block" />Personal advisory approach</span>
-            <span className="flex items-center gap-2"><i className="w-[5px] h-[5px] bg-gold rounded-full inline-block" />Goal-based planning</span>
-            <span className="flex items-center gap-2"><i className="w-[5px] h-[5px] bg-gold rounded-full inline-block" />Transparent process</span>
-          </div>
-
-          <div className="border-t border-b border-[var(--line)] overflow-hidden whitespace-nowrap py-4.5 mt-14">
-            <div className="inline-flex gap-12 animate-marquee">
-              {[...marqueeItems, ...marqueeItems].map((item, i) => (
-                <span key={i} className="font-serif italic text-[15px] text-muted flex items-center gap-12">
-                  {item}<span className="text-gold not-italic">•</span>
-                </span>
-              ))}
-            </div>
-          </div>
+          <motion.div {...rise(.52)} className="mt-14 flex flex-wrap gap-x-7 gap-y-3 border-t border-white/15 pt-6 text-xs text-white/55">
+            <span className="flex items-center gap-2"><span className="eyebrow-dot" /> Goal-led conversations</span>
+            <span className="flex items-center gap-2"><span className="eyebrow-dot" /> Clear planning process</span>
+            <span className="flex items-center gap-2"><span className="eyebrow-dot" /> Informed decisions</span>
+          </motion.div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 3.6, duration: 0.7 }}
-          className="bg-navy dark:bg-[var(--surface)] dark:border dark:border-[var(--line)] rounded-sm p-9 relative overflow-hidden text-white shadow-2xl"
-        >
-          <div className="inline-block text-[10.5px] uppercase tracking-wider text-white/50 border border-white/15 rounded-full px-3 py-1 mb-5">
-            Illustrative example
+        <motion.div {...rise(.35)} className="relative mx-auto w-full max-w-[530px]">
+          <div className="absolute -inset-7 rounded-[36px] border border-white/10" />
+          <div className="surface-panel relative overflow-hidden rounded-[28px] p-7 md:p-9">
+            <div className="absolute right-0 top-0 h-56 w-56 rounded-full bg-[#c8a45d]/10 blur-3xl" />
+            <div className="relative flex items-start justify-between">
+              <div>
+                <div className="text-[10px] uppercase tracking-[.2em] text-white/45">A more intentional approach</div>
+                <div className="mt-2 font-serif text-3xl">Start with what matters.</div>
+              </div>
+              <span className="rounded-full border border-[#d9bb78]/30 px-3 py-1 text-[10px] uppercase tracking-widest text-[#e3c987]">Your goals</span>
+            </div>
+            <div className="relative mt-9 rounded-2xl border border-white/10 bg-white/[.045] p-5">
+              <div className="flex items-center justify-between text-xs text-white/55"><span>Planning priorities</span><span>01 — 06</span></div>
+              <div className="mt-5 space-y-4">
+                {services.map((item, i) => (
+                  <div key={item} className="flex items-center gap-3">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#d9bb78]/25 font-serif text-xs text-[#e0c47f]">0{i+1}</span>
+                    <span className="flex-1 text-sm text-white/80">{item}</span>
+                    <span className="h-px w-10 bg-gradient-to-r from-[#c8a45d]/70 to-transparent" />
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="relative mt-5 grid grid-cols-2 gap-3">
+              <div className="rounded-2xl border border-white/10 bg-white/[.04] p-4">
+                <div className="text-[10px] uppercase tracking-widest text-white/40">First step</div>
+                <div className="mt-2 font-serif text-xl text-[#e3c987]">Understand</div>
+                <p className="mt-1 text-xs leading-5 text-white/50">Your goals and current position.</p>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/[.04] p-4">
+                <div className="text-[10px] uppercase tracking-widest text-white/40">Then</div>
+                <div className="mt-2 font-serif text-xl text-[#e3c987]">Build</div>
+                <p className="mt-1 text-xs leading-5 text-white/50">A plan around your priorities.</p>
+              </div>
+            </div>
+            <div className="relative mt-6 flex items-center justify-between border-t border-white/10 pt-5 text-[10px] uppercase tracking-[.16em] text-white/35">
+              <span>Fund Care · Planning framework</span><span>Illustrative process</span>
+            </div>
           </div>
-          <div className="text-xs text-gold-pale/75 mb-1.5">Portfolio Growth</div>
-          <div className="font-serif text-4xl mb-1">₹12,84,600</div>
-          <div className="text-gold text-sm mb-6">+8.4% this year</div>
-          <div className="h-[150px] mt-2">
-            <svg viewBox="0 0 320 120" preserveAspectRatio="none" className="w-full h-full">
-              <motion.polyline
-                points="0,95 40,88 80,92 120,60 160,68 200,40 240,48 280,20 320,26"
-                fill="none" stroke="#C9A227" strokeWidth="2"
-                initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.8, delay: 4, ease: 'easeOut' }}
-              />
-            </svg>
-          </div>
-          <div className="flex justify-between mt-5 text-xs text-white/55">
-            <span>Demo data for illustration only</span>
-            <span>SIP · Equity · Debt</span>
+          <div className="float-slow absolute -bottom-7 -left-7 hidden rounded-2xl border border-[#c8a45d]/25 bg-[#102b49] px-5 py-4 shadow-2xl sm:block">
+            <div className="text-[10px] uppercase tracking-widest text-white/45">A long-term view</div>
+            <div className="mt-1 font-serif text-xl text-[#e3c987]">Clarity over noise.</div>
           </div>
         </motion.div>
       </div>
+      <div className="relative border-t border-white/10 py-5">
+        <div className="wrap overflow-hidden">
+          <div className="marquee-track flex w-max items-center gap-10 whitespace-nowrap text-[10px] font-semibold uppercase tracking-[.22em] text-white/35">
+            {[...services, ...services].map((s, i) => <span key={`${s}-${i}`} className="flex items-center gap-10">{s}<i className="h-1 w-1 rounded-full bg-[#c8a45d]" /></span>)}
+          </div>
+        </div>
+      </div>
     </section>
-  );
-}
-
-function FloatingParticles() {
-  // Deterministic values keep server and client markup identical while preserving motion.
-  const particles = Array.from({ length: 18 }, (_, i) => ({
-    left: (i * 47 + 13) % 101,
-    bottom: -20 - ((i * 17) % 41),
-    drift: ((i * 23) % 41) - 20,
-    duration: 7 + ((i * 19) % 81) / 10,
-    delay: ((i * 29) % 81) / 10,
-  }));
-
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {particles.map((p, i) => (
-        <span
-          key={i}
-          className="absolute w-[3px] h-[3px] rounded-full bg-gold opacity-50 animate-floatUp"
-          style={{
-            left: `${p.left}%`,
-            bottom: `${p.bottom}px`,
-            ['--drift' as any]: `${p.drift}px`,
-            animationDuration: `${p.duration}s`,
-            animationDelay: `${p.delay}s`,
-          }}
-        />
-      ))}
-    </div>
   );
 }
