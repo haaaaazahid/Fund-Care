@@ -8,7 +8,7 @@ Create a PostgreSQL database and a Web Service from this same GitHub repository.
 
 **Web Service settings**
 - Runtime: Node
-- Branch: `feature/fund-care-express-backend` (use `main` after the pull request is merged)
+- Branch: `redesign/fund-care-website`
 - Root Directory: `backend`
 - Build Command: `npm install`
 - Start Command: `npm start`
@@ -26,7 +26,7 @@ After deployment, test `/health`. It should return `{"ok":true,"service":"fund-c
 
 ## Connect Vercel
 
-Set the Vercel environment variable `NEXT_PUBLIC_API_URL` to the Render service's base URL, for example `https://fund-care-api.onrender.com` (no trailing slash), for Production and Preview as needed. Redeploy the frontend after setting it.
+Set the Vercel environment variable `NEXT_PUBLIC_API_URL` to the Render service's public base URL (no trailing slash), for Production and Preview as needed. Redeploy the frontend after setting it.
 
 ## API actions
 
@@ -37,4 +37,4 @@ The API keeps the action-based POST contract already used by `lib/api.ts`:
 - `adminList`
 - `adminUpdateStatus`
 
-Admin sessions are signed JWTs and expire after six hours. Login is rate-limited. Database queries are parameterized.
+Admin sessions are signed JWTs and expire after six hours. Login is rate-limited. Database queries are parameterized. Indian mobile numbers are validated as exactly 10 digits beginning with 6–9.
