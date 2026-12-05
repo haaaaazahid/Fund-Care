@@ -6,14 +6,11 @@ import { services } from '@/lib/services';
 import { submitLead } from '@/lib/api';
 
 function normalizePhone(value: string) {
-  return value.replace(/[\s()-]/g, '');
+  return value.replace(/\D/g, '').slice(0, 10);
 }
 
 function isValidPhone(value: string) {
-  const phone = normalizePhone(value);
-  return /^[6-9]\d{9}$/.test(phone) ||
-    /^\+91[6-9]\d{9}$/.test(phone) ||
-    /^\+[1-9]\d{7,14}$/.test(phone);
+  return /^[6-9]\d{9}$/.test(normalizePhone(value));
 }
 
 function isValidEmail(value: string) {
@@ -34,7 +31,7 @@ export default function ContactForm() {
       return;
     }
     if (!isValidPhone(phone)) {
-      alert('Enter a valid 10-digit Indian mobile number or an international number with country code.');
+      alert('Enter a valid 10-digit Indian mobile number.');
       return;
     }
     if (!isValidEmail(email)) {
@@ -75,15 +72,16 @@ export default function ContactForm() {
           <input
             id="contact-phone"
             type="tel"
-            inputMode="tel"
-            autoComplete="tel"
+            inputMode="numeric"
+            maxLength={10}
+            autoComplete="tel-national"
             value={phone}
-            onChange={(e) => setPhone(e.target.value.replace(/[^0-9+()\s-]/g, ''))}
-            placeholder="9876543210 or +91 9876543210"
+            onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+            placeholder="10-digit mobile number"
             aria-describedby="contact-phone-help"
             className="w-full border border-[var(--line)] bg-[var(--bg)] p-3 text-[var(--ink)]"
           />
-          <p id="contact-phone-help" className="mt-1.5 text-xs text-muted">Use a 10-digit Indian mobile number or include your country code.</p>
+          <p id="contact-phone-help" className="mt-1.5 text-xs text-muted">Enter your 10-digit Indian mobile number. Do not include +91.</p>
         </div>
       </div>
       <div className="mb-4.5">
