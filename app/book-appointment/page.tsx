@@ -7,7 +7,7 @@ export default function BookAppointmentPage() {
     <>
       <section className="pt-16 pb-10 border-b border-[var(--line)]">
         <div className="wrap">
-          <div className="section-kicker">Appointments</div>
+          <div className="section-kicker">Discussion request</div>
           <h1 className="text-[clamp(30px,4vw,44px)] text-navy dark:text-ink font-serif">Request a discussion.</h1>
           <p className="text-muted max-w-[560px] mt-3.5">
             Choose a financial topic and a preferred time to speak with the Fund Care team. This form sends a request only; it does not confirm an appointment or create an advisory relationship.
