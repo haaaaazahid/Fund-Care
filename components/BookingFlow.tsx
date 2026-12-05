@@ -38,6 +38,8 @@ export default function BookingFlow() {
   const [email, setEmail] = useState('');
   const [notes, setNotes] = useState('');
   const [summary, setSummary] = useState('');
+  const [consent, setConsent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   function confirm() {
     if (!name.trim() || !phone.trim() || !email.trim()) {
@@ -52,13 +54,19 @@ export default function BookingFlow() {
       alert('Enter a valid email address.');
       return;
     }
-    if (!service || !date || !slot) return;
-    submitAppointment({ service, date, time: slot, name: name.trim(), phone: normalizePhone(phone), email: email.trim(), notes })
+    if (!consent) {
+      alert('Please read and accept the privacy policy before submitting.');
+      return;
+    }
+    if (!service || !date || !slot || submitting) return;
+    setSubmitting(true);
+    submitAppointment({ service, date, time: slot, name: name.trim(), phone: normalizePhone(phone), email: email.trim(), notes, consent: true })
       .then(() => {
         setSummary(`${service} on ${date} at ${slot}, for ${name}. Your appointment request has been received.`);
         setStep(5);
       })
-      .catch((error) => alert(error instanceof Error ? error.message : 'Could not submit booking. Please try again.'));
+      .catch((error) => alert(error instanceof Error ? error.message : 'Could not submit booking. Please try again.'))
+      .finally(() => setSubmitting(false));
   }
 
   return (
@@ -144,9 +152,13 @@ export default function BookingFlow() {
               <label className="block text-[13.5px] text-muted mb-2">Anything specific you'd like to discuss? (optional)</label>
               <textarea value={notes} onChange={(e) => setNotes(e.target.value)} className="w-full p-3 border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)] min-h-[100px]" />
             </div>
+            <label className="mb-5 flex items-start gap-2.5 text-xs leading-5 text-muted">
+              <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 accent-[var(--gold-dark)]" />
+              <span>I have read the <Link href="/privacy-policy" className="underline text-gold-dark dark:text-gold">Privacy Policy</Link> and agree that Fund Care may use these details to process this appointment request.</span>
+            </label>
             <div className="flex justify-between mt-7">
               <button className="btn-outline" onClick={() => setStep(3)}>Back</button>
-              <button className="btn-gold" onClick={confirm}>Confirm booking</button>
+              <button className="btn-gold" onClick={confirm} disabled={submitting}>{submitting ? 'Submitting…' : 'Confirm booking'}</button>
             </div>
           </motion.div>
         )}
