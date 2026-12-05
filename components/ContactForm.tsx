@@ -4,14 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { services } from '@/lib/services';
 import { submitLead } from '@/lib/api';
-
-function normalizePhone(value: string) {
-  return value.replace(/\D/g, '').slice(0, 10);
-}
-
-function isValidPhone(value: string) {
-  return /^[6-9]\d{9}$/.test(normalizePhone(value));
-}
+import { isValidIndianMobile, normalizeIndianPhoneInput } from '@/lib/phone';
 
 function isValidEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
@@ -23,6 +16,7 @@ export default function ContactForm() {
   const [submitting, setSubmitting] = useState(false);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [phoneLengthError, setPhoneLengthError] = useState(false);
   const [email, setEmail] = useState('');
   const [service, setService] = useState('');
   const [message, setMessage] = useState('');
@@ -32,7 +26,7 @@ export default function ContactForm() {
       alert('Please fill in name, phone, and email.');
       return;
     }
-    if (!isValidPhone(phone)) {
+    if (!isValidIndianMobile(phone, phoneLengthError)) {
       alert('Enter a valid 10-digit Indian mobile number.');
       return;
     }
@@ -48,7 +42,7 @@ export default function ContactForm() {
     setSubmitting(true);
     submitLead({
       name: name.trim(),
-      phone: normalizePhone(phone),
+      phone,
       email: email.trim(),
       service,
       message,
@@ -83,10 +77,10 @@ export default function ContactForm() {
             id="contact-phone"
             type="tel"
             inputMode="numeric"
-            maxLength={10}
+            maxLength={18}
             autoComplete="tel-national"
             value={phone}
-            onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+            onChange={(e) => { const parsed = normalizeIndianPhoneInput(e.target.value); setPhone(parsed.value); setPhoneLengthError(parsed.invalidLength); }}
             placeholder="10-digit mobile number"
             aria-describedby="contact-phone-help"
             className="w-full border border-[var(--line)] bg-[var(--bg)] p-3 text-[var(--ink)]"
