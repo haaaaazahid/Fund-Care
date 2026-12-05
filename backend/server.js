@@ -56,9 +56,9 @@ const submissionLimiter = rateLimit({
 });
 
 const ALLOWED_SERVICES = [
-  'Investment Planning', 'Mutual Fund Planning', 'Retirement Planning',
-  'Insurance Planning', 'Tax Planning', 'Estate Planning',
-  'Wealth Management', 'Goal Planning',
+  'Investment Planning', 'Mutual Fund Education', 'Retirement Planning',
+  'Insurance Education', 'Tax Planning Education', 'Estate Planning Awareness',
+  'Wealth Management Concepts', 'Goal Planning',
 ];
 const ALLOWED_TIMES = ['10:00 AM', '11:00 AM', '12:00 PM', '2:00 PM', '3:00 PM', '4:30 PM'];
 
